@@ -35,6 +35,10 @@
 
 #include "../libcreg/libcreg_key_hierarchy_entry.h"
 
+uint8_t creg_test_key_hierarchy_entry_data1[ 28 ] = {
+	0x00, 0x00, 0x00, 0x00, 0x78, 0x56, 0x34, 0x12, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
+	0x74, 0x00, 0x00, 0x00, 0x58, 0x00, 0x00, 0x00, 0x02, 0x00, 0x01, 0x00 };
+
 #if defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT )
 
 /* Tests the libcreg_key_hierarchy_entry_initialize function
@@ -299,12 +303,65 @@ int creg_test_key_hierarchy_entry_read_data(
 	 "error",
 	 error );
 
+	/* Test regular cases
+	 */
+	result = libcreg_key_hierarchy_entry_read_data(
+	          key_hierarchy_entry,
+	          creg_test_key_hierarchy_entry_data1,
+	          28,
+	          0x3c,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	CREG_TEST_ASSERT_EQUAL_UINT32(
+	 "key_hierarchy_entry->name_hash",
+	 key_hierarchy_entry->name_hash,
+	 (uint32_t) 0x12345678UL );
+
+	CREG_TEST_ASSERT_EQUAL_UINT32(
+	 "key_hierarchy_entry->parent_key_offset",
+	 key_hierarchy_entry->parent_key_offset,
+	 (uint32_t) 0x00000020UL );
+
+	CREG_TEST_ASSERT_EQUAL_UINT32(
+	 "key_hierarchy_entry->sub_key_offset",
+	 key_hierarchy_entry->sub_key_offset,
+	 (uint32_t) 0x00000074UL );
+
+	CREG_TEST_ASSERT_EQUAL_UINT32(
+	 "key_hierarchy_entry->next_key_offset",
+	 key_hierarchy_entry->next_key_offset,
+	 (uint32_t) 0x00000058UL );
+
+	CREG_TEST_ASSERT_EQUAL_UINT16(
+	 "key_hierarchy_entry->key_name_entry_number",
+	 key_hierarchy_entry->key_name_entry_number,
+	 (uint16_t) 2 );
+
+	CREG_TEST_ASSERT_EQUAL_UINT16(
+	 "key_hierarchy_entry->data_block_number",
+	 key_hierarchy_entry->data_block_number,
+	 (uint16_t) 1 );
+
+	CREG_TEST_ASSERT_EQUAL_SIZE(
+	 "key_hierarchy_entry->data_offset",
+	 key_hierarchy_entry->data_offset,
+	 (size_t) 0x3c );
+
 	/* Test error cases
 	 */
 	result = libcreg_key_hierarchy_entry_read_data(
 	          NULL,
-	          NULL,
-	          0,
+	          creg_test_key_hierarchy_entry_data1,
+	          28,
 	          0,
 	          &error );
 
@@ -323,7 +380,45 @@ int creg_test_key_hierarchy_entry_read_data(
 	result = libcreg_key_hierarchy_entry_read_data(
 	          key_hierarchy_entry,
 	          NULL,
+	          28,
 	          0,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_key_hierarchy_entry_read_data(
+	          key_hierarchy_entry,
+	          creg_test_key_hierarchy_entry_data1,
+	          0,
+	          0,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_key_hierarchy_entry_read_data(
+	          key_hierarchy_entry,
+	          creg_test_key_hierarchy_entry_data1,
+	          (size_t) SSIZE_MAX + 1,
 	          0,
 	          &error );
 
@@ -417,4 +512,3 @@ on_error:
 
 #endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
 }
-

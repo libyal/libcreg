@@ -1,6 +1,6 @@
 # Tests library functions and types.
 
-$LibraryTests = "data_block data_type error io_handle key key_descriptor key_hierarchy_entry key_name_entry key_navigation notify value value_entry"
+$LibraryTests = "data_block data_type debug error file io_handle key key_descriptor key_hierarchy_entry key_item key_name_entry key_navigation key_tree notify support value value_entry value_type"
 $LibraryTestsWithInput = "file support"
 $OptionSets = "" -split " "
 

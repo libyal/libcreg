@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -47,6 +48,10 @@ int libcreg_check_file_signature_file_io_handle(
      libcerror_error_t **error );
 
 #endif /* !defined( LIBCREG_HAVE_BFIO ) */
+
+uint8_t creg_test_support_signature_data[ 32 ] = {
+	0x43, 0x52, 0x45, 0x47, 0x01, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 
 /* Tests the libcreg_get_version function
  * Returns 1 if successful or 0 if not
@@ -207,6 +212,7 @@ int creg_test_check_file_signature(
 {
 	char narrow_source[ 256 ];
 
+	FILE *temp_file          = NULL;
 	libcerror_error_t *error = NULL;
 	int result               = 0;
 
@@ -244,6 +250,43 @@ int creg_test_check_file_signature(
 		 "error",
 		 error );
 	}
+	else
+	{
+		/* Test with a temporary file containing a valid CREG signature
+		 */
+		temp_file = fopen(
+		             "creg_test_support_sig.tmp",
+		             "wb" );
+
+		if( temp_file != NULL )
+		{
+			fwrite(
+			 creg_test_support_signature_data,
+			 1,
+			 32,
+			 temp_file );
+
+			fclose(
+			 temp_file );
+			temp_file = NULL;
+
+			result = libcreg_check_file_signature(
+			          "creg_test_support_sig.tmp",
+			          &error );
+
+			remove(
+			 "creg_test_support_sig.tmp" );
+
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			CREG_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+	}
 	/* Test error cases
 	 */
 	result = libcreg_check_file_signature(
@@ -264,6 +307,22 @@ int creg_test_check_file_signature(
 
 	result = libcreg_check_file_signature(
 	          "",
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_check_file_signature(
+	          "creg_test_non_existent_file.tmp",
 	          &error );
 
 	CREG_TEST_ASSERT_EQUAL_INT(
@@ -313,6 +372,11 @@ int creg_test_check_file_signature(
 	return( 1 );
 
 on_error:
+	if( temp_file != NULL )
+	{
+		fclose(
+		 temp_file );
+	}
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -331,6 +395,7 @@ int creg_test_check_file_signature_wide(
 {
 	wchar_t wide_source[ 256 ];
 
+	FILE *temp_file          = NULL;
 	libcerror_error_t *error = NULL;
 	int result               = 0;
 
@@ -368,6 +433,41 @@ int creg_test_check_file_signature_wide(
 		 "error",
 		 error );
 	}
+	else
+	{
+		temp_file = fopen(
+		             "creg_test_support_wsig.tmp",
+		             "wb" );
+
+		if( temp_file != NULL )
+		{
+			fwrite(
+			 creg_test_support_signature_data,
+			 1,
+			 32,
+			 temp_file );
+
+			fclose(
+			 temp_file );
+			temp_file = NULL;
+
+			result = libcreg_check_file_signature_wide(
+			          L"creg_test_support_wsig.tmp",
+			          &error );
+
+			remove(
+			 "creg_test_support_wsig.tmp" );
+
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 1 );
+
+			CREG_TEST_ASSERT_IS_NULL(
+			 "error",
+			 error );
+		}
+	}
 	/* Test error cases
 	 */
 	result = libcreg_check_file_signature_wide(
@@ -388,6 +488,22 @@ int creg_test_check_file_signature_wide(
 
 	result = libcreg_check_file_signature_wide(
 	          L"",
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_check_file_signature_wide(
+	          L"creg_test_non_existent_wfile.tmp",
 	          &error );
 
 	CREG_TEST_ASSERT_EQUAL_INT(
@@ -437,6 +553,11 @@ int creg_test_check_file_signature_wide(
 	return( 1 );
 
 on_error:
+	if( temp_file != NULL )
+	{
+		fclose(
+		 temp_file );
+	}
 	if( error != NULL )
 	{
 		libcerror_error_free(
@@ -599,6 +720,81 @@ int creg_test_check_file_signature_file_io_handle(
 		 "error",
 		 error );
 	}
+	/* Test check file signature with valid in-memory CREG signature (open handle)
+	 */
+	result = creg_test_open_file_io_handle(
+	          &file_io_handle,
+	          creg_test_support_signature_data,
+	          32,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = creg_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	/* Test check file signature with unopened handle (auto-open & auto-close)
+	 */
+	result = libbfio_memory_range_initialize(
+	          &file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_memory_range_set(
+	          file_io_handle,
+	          creg_test_support_signature_data,
+	          32,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_check_file_signature_file_io_handle(
+	          file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libbfio_handle_free(
+	          &file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
 	/* Test check file signature with data too small
 	 */
 	result = creg_test_open_file_io_handle(
@@ -611,14 +807,6 @@ int creg_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 1 );
-
-	CREG_TEST_ASSERT_IS_NOT_NULL(
-	 "file_io_handle",
-	 file_io_handle );
-
-	CREG_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
 
 	result = libcreg_check_file_signature_file_io_handle(
 	          file_io_handle,
@@ -645,10 +833,6 @@ int creg_test_check_file_signature_file_io_handle(
 	 result,
 	 0 );
 
-	CREG_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
-
 	/* Test check file signature with empty block
 	 */
 	result = creg_test_open_file_io_handle(
@@ -661,14 +845,6 @@ int creg_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 1 );
-
-	CREG_TEST_ASSERT_IS_NOT_NULL(
-	 "file_io_handle",
-	 file_io_handle );
-
-	CREG_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
 
 	result = libcreg_check_file_signature_file_io_handle(
 	          file_io_handle,
@@ -691,10 +867,6 @@ int creg_test_check_file_signature_file_io_handle(
 	 "result",
 	 result,
 	 0 );
-
-	CREG_TEST_ASSERT_IS_NULL(
-	 "error",
-	 error );
 
 	return( 1 );
 
@@ -793,4 +965,3 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 }
-

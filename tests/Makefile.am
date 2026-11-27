@@ -36,14 +36,17 @@ check_SCRIPTS = \
 check_PROGRAMS = \
 	creg_test_data_block \
 	creg_test_data_type \
+	creg_test_debug \
 	creg_test_error \
 	creg_test_file \
 	creg_test_io_handle \
 	creg_test_key \
 	creg_test_key_descriptor \
 	creg_test_key_hierarchy_entry \
+	creg_test_key_item \
 	creg_test_key_name_entry \
 	creg_test_key_navigation \
+	creg_test_key_tree \
 	creg_test_notify \
 	creg_test_support \
 	creg_test_tools_info_handle \
@@ -51,19 +54,35 @@ check_PROGRAMS = \
 	creg_test_tools_output \
 	creg_test_tools_signal \
 	creg_test_value \
-	creg_test_value_entry
+	creg_test_value_entry \
+	creg_test_value_type
 
 creg_test_data_block_SOURCES = \
 	creg_test_data_block.c \
+	creg_test_functions.c creg_test_functions.h \
+	creg_test_libbfio.h \
 	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
 	creg_test_libcreg.h \
+	creg_test_libuna.h \
 	creg_test_macros.h \
 	creg_test_memory.c creg_test_memory.h \
 	creg_test_unused.h
 
 creg_test_data_block_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libcreg/libcreg.la \
-	@LIBCERROR_LIBADD@
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 creg_test_data_type_SOURCES = \
 	creg_test_data_type.c \
@@ -76,6 +95,33 @@ creg_test_data_type_SOURCES = \
 creg_test_data_type_LDADD = \
 	../libcreg/libcreg.la \
 	@LIBCERROR_LIBADD@
+
+creg_test_debug_SOURCES = \
+	creg_test_debug.c \
+	creg_test_functions.c creg_test_functions.h \
+	creg_test_libbfio.h \
+	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
+	creg_test_libcreg.h \
+	creg_test_libuna.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_unused.h
+
+creg_test_debug_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 creg_test_error_SOURCES = \
 	creg_test_error.c \
@@ -115,28 +161,60 @@ creg_test_file_LDADD = \
 	@PTHREAD_LIBADD@
 
 creg_test_io_handle_SOURCES = \
+	creg_test_functions.c creg_test_functions.h \
 	creg_test_io_handle.c \
+	creg_test_libbfio.h \
 	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
 	creg_test_libcreg.h \
+	creg_test_libuna.h \
 	creg_test_macros.h \
 	creg_test_memory.c creg_test_memory.h \
 	creg_test_unused.h
 
 creg_test_io_handle_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libcreg/libcreg.la \
-	@LIBCERROR_LIBADD@
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 creg_test_key_SOURCES = \
+	creg_test_functions.c creg_test_functions.h \
 	creg_test_key.c \
+	creg_test_libbfio.h \
 	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
 	creg_test_libcreg.h \
+	creg_test_libuna.h \
 	creg_test_macros.h \
 	creg_test_memory.c creg_test_memory.h \
 	creg_test_unused.h
 
 creg_test_key_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libcreg/libcreg.la \
-	@LIBCERROR_LIBADD@
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 creg_test_key_descriptor_SOURCES = \
 	creg_test_key_descriptor.c \
@@ -162,6 +240,33 @@ creg_test_key_hierarchy_entry_LDADD = \
 	../libcreg/libcreg.la \
 	@LIBCERROR_LIBADD@
 
+creg_test_key_item_SOURCES = \
+	creg_test_functions.c creg_test_functions.h \
+	creg_test_key_item.c \
+	creg_test_libbfio.h \
+	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
+	creg_test_libcreg.h \
+	creg_test_libuna.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_unused.h
+
+creg_test_key_item_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
+
 creg_test_key_name_entry_SOURCES = \
 	creg_test_key_name_entry.c \
 	creg_test_libcerror.h \
@@ -175,16 +280,60 @@ creg_test_key_name_entry_LDADD = \
 	@LIBCERROR_LIBADD@
 
 creg_test_key_navigation_SOURCES = \
+	creg_test_functions.c creg_test_functions.h \
 	creg_test_key_navigation.c \
+	creg_test_libbfio.h \
 	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
 	creg_test_libcreg.h \
+	creg_test_libuna.h \
 	creg_test_macros.h \
 	creg_test_memory.c creg_test_memory.h \
 	creg_test_unused.h
 
 creg_test_key_navigation_LDADD = \
+	@LIBFDATA_LIBADD@ \
+	@LIBFCACHE_LIBADD@ \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
 	../libcreg/libcreg.la \
-	@LIBCERROR_LIBADD@
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
+
+creg_test_key_tree_SOURCES = \
+	creg_test_functions.c creg_test_functions.h \
+	creg_test_key_tree.c \
+	creg_test_libbfio.h \
+	creg_test_libcerror.h \
+	creg_test_libclocale.h \
+	creg_test_libcnotify.h \
+	creg_test_libcreg.h \
+	creg_test_libuna.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_unused.h
+
+creg_test_key_tree_LDADD = \
+	@LIBBFIO_LIBADD@ \
+	@LIBCPATH_LIBADD@ \
+	@LIBCFILE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
+	@LIBCSPLIT_LIBADD@ \
+	@LIBCNOTIFY_LIBADD@ \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBCDATA_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCTHREADS_LIBADD@ \
+	@LIBCERROR_LIBADD@ \
+	@PTHREAD_LIBADD@
 
 creg_test_notify_SOURCES = \
 	creg_test_libcerror.h \
@@ -294,6 +443,18 @@ creg_test_value_entry_SOURCES = \
 	creg_test_value_entry.c
 
 creg_test_value_entry_LDADD = \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_value_type_SOURCES = \
+	creg_test_libcerror.h \
+	creg_test_libcreg.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_unused.h \
+	creg_test_value_type.c
+
+creg_test_value_type_LDADD = \
 	../libcreg/libcreg.la \
 	@LIBCERROR_LIBADD@
 

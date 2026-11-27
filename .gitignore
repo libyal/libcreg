@@ -141,14 +141,17 @@ stamp-h[1-9]
 /tests/atlocal
 /tests/creg_test_data_block
 /tests/creg_test_data_type
+/tests/creg_test_debug
 /tests/creg_test_error
 /tests/creg_test_file
 /tests/creg_test_io_handle
 /tests/creg_test_key
 /tests/creg_test_key_descriptor
 /tests/creg_test_key_hierarchy_entry
+/tests/creg_test_key_item
 /tests/creg_test_key_name_entry
 /tests/creg_test_key_navigation
+/tests/creg_test_key_tree
 /tests/creg_test_notify
 /tests/creg_test_support
 /tests/creg_test_tools_info_handle
@@ -157,6 +160,7 @@ stamp-h[1-9]
 /tests/creg_test_tools_signal
 /tests/creg_test_value
 /tests/creg_test_value_entry
+/tests/creg_test_value_type
 /tests/input
 /tests/notify_stream.log
 /tests/package.m4

@@ -21,6 +21,7 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <narrow_string.h>
 #include <system_string.h>
 #include <types.h>
@@ -38,6 +39,7 @@
 #include "creg_test_macros.h"
 #include "creg_test_memory.h"
 
+#include "../libcreg/libcreg_definitions.h"
 #include "../libcreg/libcreg_file.h"
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER ) && SIZEOF_WCHAR_T != 2 && SIZEOF_WCHAR_T != 4
@@ -1679,6 +1681,682 @@ on_error:
 	return( 0 );
 }
 
+/* Synthetic CREG image (347 bytes) for standalone tests without external input
+ */
+uint8_t creg_test_file_data1[ 347 ] = {
+	/* 0x00: CREG file header */
+	0x43, 0x52, 0x45, 0x47, 0x01, 0x00, 0x01, 0x00, 0xb0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* 0x20: RGKN header */
+	0x52, 0x47, 0x4b, 0x4e, 0xb0, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* 0x40: Root (area 0x20) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
+	0x3c, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
+	/* 0x5c: Software (area 0x3c) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
+	0x74, 0x00, 0x00, 0x00, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* 0x78: System (area 0x58) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01, 0x00, 0x00, 0x00,
+	/* 0x94: Child (area 0x74) */
+	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3c, 0x00, 0x00, 0x00,
+	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x02, 0x00, 0x00, 0x00,
+	/* 0xb0: RGDB header (size=171=0xab) */
+	0x52, 0x47, 0x44, 0x42, 0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	/* Key name entry 0: "Software", 2 values, size=68 */
+	0x44, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0x08, 0x00, 0x02, 0x00,
+	0x00, 0x00, 0x00, 0x00,
+	0x53, 0x6f, 0x66, 0x74, 0x77, 0x61, 0x72, 0x65,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00,
+	0x44, 0x65, 0x66, 0x00,
+	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x06, 0x00,
+	0x53, 0x74, 0x72, 0x56, 0x61, 0x6c, 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x00,
+	/* Key name entry 1: "System", size=26 */
+	0x1a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x53, 0x79, 0x73, 0x74, 0x65, 0x6d,
+	/* Key name entry 2: "Child", size=25 */
+	0x19, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00, 0x43, 0x68, 0x69, 0x6c, 0x64,
+	/* Key name entry 3: unused (index=0xffff), size=20 */
+	0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+	0x00, 0x00, 0x00, 0x00 };
+
+/* Tests the libcreg_file_get_format_version function
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_file_get_format_version(
+     libcreg_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	uint16_t major_version   = 0;
+	uint16_t minor_version   = 0;
+	int result               = 0;
+
+	/* Test regular cases
+	 */
+	result = libcreg_file_get_format_version(
+	          file,
+	          &major_version,
+	          &minor_version,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libcreg_file_get_format_version(
+	          NULL,
+	          &major_version,
+	          &minor_version,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_format_version(
+	          file,
+	          NULL,
+	          &minor_version,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_format_version(
+	          file,
+	          &major_version,
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	return( 0 );
+}
+
+/* Tests the libcreg_file_get_key_by_utf8_path function
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_file_get_key_by_utf8_path(
+     libcreg_file_t *file )
+{
+	libcerror_error_t *error = NULL;
+	libcreg_key_t *key       = NULL;
+	int result               = 0;
+
+	/* Test empty path (returns root key)
+	 */
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          (uint8_t *) "",
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "key",
+	 key );
+
+	result = libcreg_key_free(
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test non-existent path (returns 0)
+	 */
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          (uint8_t *) "NonExistentKeyPath",
+	          18,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "key",
+	 key );
+
+	/* Test error cases
+	 */
+	result = libcreg_file_get_key_by_utf8_path(
+	          NULL,
+	          (uint8_t *) "",
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          NULL,
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          (uint8_t *) "",
+	          (size_t) SSIZE_MAX + 1,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          (uint8_t *) "",
+	          0,
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	key = (libcreg_key_t *) 0x12345678UL;
+
+	result = libcreg_file_get_key_by_utf8_path(
+	          file,
+	          (uint8_t *) "",
+	          0,
+	          &key,
+	          &error );
+
+	key = NULL;
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( key != NULL )
+	{
+		libcreg_key_free(
+		 &key,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests the libcreg_file_get_key_by_utf16_path function
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_file_get_key_by_utf16_path(
+     libcreg_file_t *file )
+{
+	uint16_t utf16_empty[ 1 ]        = { 0 };
+	uint16_t utf16_missing[ 4 ]      = { 'N', 'o', 'p', 'e' };
+	libcerror_error_t *error         = NULL;
+	libcreg_key_t *key               = NULL;
+	int result                       = 0;
+
+	/* Test empty path (returns root key)
+	 */
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          utf16_empty,
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "key",
+	 key );
+
+	result = libcreg_key_free(
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test non-existent path (returns 0)
+	 */
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          utf16_missing,
+	          4,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "key",
+	 key );
+
+	/* Test error cases
+	 */
+	result = libcreg_file_get_key_by_utf16_path(
+	          NULL,
+	          utf16_empty,
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          NULL,
+	          0,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          utf16_empty,
+	          (size_t) SSIZE_MAX + 1,
+	          &key,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          utf16_empty,
+	          0,
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	key = (libcreg_key_t *) 0x12345678UL;
+
+	result = libcreg_file_get_key_by_utf16_path(
+	          file,
+	          utf16_empty,
+	          0,
+	          &key,
+	          &error );
+
+	key = NULL;
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( key != NULL )
+	{
+		libcreg_key_free(
+		 &key,
+		 NULL );
+	}
+	return( 0 );
+}
+
+/* Tests libcreg_file functions using in-memory and temporary file fixtures
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_file_in_memory(
+     void )
+{
+	uint8_t bad_count_data[ 347 ];
+	uint16_t utf16_path[ 14 ]        = { 'S', 'o', 'f', 't', 'w', 'a', 'r', 'e', '\\', 'C', 'h', 'i', 'l', 'd' };
+	FILE *temp_file                  = NULL;
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	libcreg_file_t *file             = NULL;
+	libcreg_key_t *key               = NULL;
+
+	/* Test open / open_wide / close with a temporary file
+	 */
+	temp_file = fopen(
+	             "creg_test_file_tmp.dat",
+	             "wb" );
+
+	if( temp_file != NULL )
+	{
+		fwrite(
+		 creg_test_file_data1,
+		 1,
+		 347,
+		 temp_file );
+
+		fclose(
+		 temp_file );
+		temp_file = NULL;
+
+		CREG_TEST_ASSERT_EQUAL_INT( "init", libcreg_file_initialize( &file, &error ), 1 );
+		CREG_TEST_ASSERT_EQUAL_INT( "open", libcreg_file_open( file, "creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), 1 );
+		/* Open error cases */
+		CREG_TEST_ASSERT_EQUAL_INT( "open(NULL)", libcreg_file_open( NULL, "creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open(NULL fn)", libcreg_file_open( file, NULL, LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open(0 flags)", libcreg_file_open( file, "creg_test_file_tmp.dat", 0, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open(WRITE)", libcreg_file_open( file, "creg_test_file_tmp.dat", LIBCREG_OPEN_WRITE, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open(already)", libcreg_file_open( file, "creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "close", libcreg_file_close( file, &error ), 0 );
+		/* Close when already closed */
+		CREG_TEST_ASSERT_EQUAL_INT( "close(closed)", libcreg_file_close( file, &error ), -1 );
+		libcerror_error_free( &error );
+
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide", libcreg_file_open_wide( file, L"creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), 1 );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide(NULL)", libcreg_file_open_wide( NULL, L"creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide(NULL fn)", libcreg_file_open_wide( file, NULL, LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide(0 flags)", libcreg_file_open_wide( file, L"creg_test_file_tmp.dat", 0, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide(WRITE)", libcreg_file_open_wide( file, L"creg_test_file_tmp.dat", LIBCREG_OPEN_WRITE, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_wide(already)", libcreg_file_open_wide( file, L"creg_test_file_tmp.dat", LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "close", libcreg_file_close( file, &error ), 0 );
+#endif
+		CREG_TEST_ASSERT_EQUAL_INT( "free", libcreg_file_free( &file, &error ), 1 );
+
+		remove(
+		 "creg_test_file_tmp.dat" );
+	}
+	/* Test open_file_io_handle with unopened bfio handle (auto-open & auto-close) and all getters
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_init", libbfio_memory_range_initialize( &file_io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_set", libbfio_memory_range_set( file_io_handle, creg_test_file_data1, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "file_init", libcreg_file_initialize( &file, &error ), 1 );
+
+	/* Test open_file_io_handle error cases */
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(NULL)", libcreg_file_open_file_io_handle( NULL, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(NULL io)", libcreg_file_open_file_io_handle( file, NULL, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(0)", libcreg_file_open_file_io_handle( file, file_io_handle, 0, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(WRITE)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_WRITE, &error ), -1 );
+	libcerror_error_free( &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(already)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_signal_abort", creg_test_file_signal_abort, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_is_corrupted", creg_test_file_is_corrupted, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_ascii_codepage", creg_test_file_get_ascii_codepage, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_set_ascii_codepage", creg_test_file_set_ascii_codepage, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_format_version", creg_test_file_get_format_version, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_type", creg_test_file_get_type, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_root_key", creg_test_file_get_root_key, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_key_by_utf8_path", creg_test_file_get_key_by_utf8_path, file );
+	CREG_TEST_RUN_WITH_ARGS( "libcreg_file_get_key_by_utf16_path", creg_test_file_get_key_by_utf16_path, file );
+
+	/* Test real subkey paths */
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8 path", libcreg_file_get_key_by_utf8_path( file, (uint8_t *) "Software\\Child", 14, &key, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "free key", libcreg_key_free( &key, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16 path", libcreg_file_get_key_by_utf16_path( file, utf16_path, 14, &key, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "free key", libcreg_key_free( &key, &error ), 1 );
+
+	/* Test already-set root_key error */
+	key = (libcreg_key_t *) 0x12345678UL;
+	CREG_TEST_ASSERT_EQUAL_INT( "root_key(already)", libcreg_file_get_root_key( file, &key, &error ), -1 );
+	key = NULL;
+	libcerror_error_free( &error );
+
+#if defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT )
+	/* Test corrupted flag and missing io_handle error paths
+	 */
+	{
+		libcreg_internal_file_t *internal_file = (libcreg_internal_file_t *) file;
+		libcreg_io_handle_t *saved_io          = internal_file->io_handle;
+		uint16_t major_ver                     = 0;
+		uint16_t minor_ver                     = 0;
+		uint32_t file_type                     = 0;
+		int codepage                           = 0;
+
+		saved_io->flags |= LIBCREG_IO_HANDLE_FLAG_IS_CORRUPTED;
+		CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(1)", libcreg_file_is_corrupted( file, &error ), 1 );
+		saved_io->flags = 0;
+
+		/* internal_file_open_read error cases */
+		CREG_TEST_ASSERT_EQUAL_INT( "open_read(NULL)", libcreg_internal_file_open_read( NULL, file_io_handle, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_read(already)", libcreg_internal_file_open_read( internal_file, file_io_handle, &error ), -1 );
+		libcerror_error_free( &error );
+
+		internal_file->io_handle = NULL;
+		CREG_TEST_ASSERT_EQUAL_INT( "open_read(no io)", libcreg_internal_file_open_read( internal_file, file_io_handle, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(no io)", libcreg_file_is_corrupted( file, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "get_cp(no io)", libcreg_file_get_ascii_codepage( file, &codepage, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "set_cp(no io)", libcreg_file_set_ascii_codepage( file, LIBCREG_CODEPAGE_ASCII, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "get_ver(no io)", libcreg_file_get_format_version( file, &major_ver, &minor_ver, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "get_type(no io)", libcreg_file_get_type( file, &file_type, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "utf8(no io)", libcreg_file_get_key_by_utf8_path( file, (uint8_t *) "", 0, &key, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "utf16(no io)", libcreg_file_get_key_by_utf16_path( file, utf16_path, 0, &key, &error ), -1 );
+		libcerror_error_free( &error );
+		internal_file->io_handle = saved_io;
+	}
+#endif
+	/* Free without explicit close exercises auto-close inside libcreg_file_free */
+	CREG_TEST_ASSERT_EQUAL_INT( "file_free", libcreg_file_free( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_free", libbfio_handle_free( &file_io_handle, &error ), 1 );
+
+	/* Test mismatched number_of_data_blocks in file header (triggers error in open_read)
+	 */
+	memory_copy(
+	 bad_count_data,
+	 creg_test_file_data1,
+	 347 );
+
+	bad_count_data[ 16 ] = 0x05;
+
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_count_data, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "file_init", libcreg_file_initialize( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open(bad count)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "file_free", libcreg_file_free( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_close", creg_test_close_file_io_handle( &file_io_handle, &error ), 0 );
+
+	/* Test header-only CREG file (32 bytes -> valid open with no RGKN/RGDB)
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, creg_test_file_data1, 32, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "file_init", libcreg_file_initialize( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open(hdr only)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "close", libcreg_file_close( file, &error ), 0 );
+	CREG_TEST_ASSERT_EQUAL_INT( "file_free", libcreg_file_free( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_close", creg_test_close_file_io_handle( &file_io_handle, &error ), 0 );
+
+	/* Test open / open_wide on non-existent file (exercises on_error cleanup)
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "file_init", libcreg_file_initialize( &file, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open(nonexistent)", libcreg_file_open( file, "creg_test_nonexistent_file.dat", LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+#if defined( HAVE_WIDE_CHARACTER_TYPE )
+	CREG_TEST_ASSERT_EQUAL_INT( "open_wide(nonexistent)", libcreg_file_open_wide( file, L"creg_test_nonexistent_file.dat", LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+#endif
+	/* Test open_file_io_handle with unopened bfio handle that fails to open_read (auto-closes on error)
+	 */
+	{
+		uint8_t bad_sig[ 32 ] = { 'N', 'O', 'P', 'E' };
+
+		CREG_TEST_ASSERT_EQUAL_INT( "bfio_init", libbfio_memory_range_initialize( &file_io_handle, &error ), 1 );
+		CREG_TEST_ASSERT_EQUAL_INT( "bfio_set", libbfio_memory_range_set( file_io_handle, bad_sig, 32, &error ), 1 );
+		CREG_TEST_ASSERT_EQUAL_INT( "open_io(bad sig)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+		libcerror_error_free( &error );
+		CREG_TEST_ASSERT_EQUAL_INT( "bfio_free", libbfio_handle_free( &file_io_handle, &error ), 1 );
+	}
+	/* Test truncated RGKN header (40 bytes) -> read_file_io_handle fails inside open_read
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, creg_test_file_data1, 40, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(trunc rgkn)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_close", creg_test_close_file_io_handle( &file_io_handle, &error ), 0 );
+
+	/* Test truncated RGDB header (180 bytes) -> read_data_blocks fails inside open_read
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, creg_test_file_data1, 180, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "open_io(trunc rgdb)", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_close", creg_test_close_file_io_handle( &file_io_handle, &error ), 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT( "file_free", libcreg_file_free( &file, &error ), 1 );
+
+	return( 1 );
+
+on_error:
+	if( temp_file != NULL )
+	{
+		fclose( temp_file );
+	}
+	if( error != NULL )
+	{
+		libcerror_error_free( &error );
+	}
+	if( key != NULL )
+	{
+		libcreg_key_free( &key, NULL );
+	}
+	if( file != NULL )
+	{
+		libcreg_file_free( &file, NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free( &file_io_handle, NULL );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -1735,6 +2413,14 @@ int main(
 	CREG_TEST_RUN(
 	 "libcreg_file_free",
 	 creg_test_file_free );
+
+	CREG_TEST_RUN(
+	 "libcreg_file_close",
+	 creg_test_file_close );
+
+	CREG_TEST_RUN(
+	 "libcreg_file_in_memory",
+	 creg_test_file_in_memory );
 
 #if !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 )
 	if( source != NULL )
@@ -1870,7 +2556,10 @@ int main(
 		 creg_test_file_set_ascii_codepage,
 		 file );
 
-		/* TODO: add tests for libcreg_file_get_format_version */
+		CREG_TEST_RUN_WITH_ARGS(
+		 "libcreg_file_get_format_version",
+		 creg_test_file_get_format_version,
+		 file );
 
 		CREG_TEST_RUN_WITH_ARGS(
 		 "libcreg_file_get_type",
@@ -1882,9 +2571,15 @@ int main(
 		 creg_test_file_get_root_key,
 		 file );
 
-		/* TODO: add tests for libcreg_file_get_key_by_utf8_path */
+		CREG_TEST_RUN_WITH_ARGS(
+		 "libcreg_file_get_key_by_utf8_path",
+		 creg_test_file_get_key_by_utf8_path,
+		 file );
 
-		/* TODO: add tests for libcreg_file_get_key_by_utf16_path */
+		CREG_TEST_RUN_WITH_ARGS(
+		 "libcreg_file_get_key_by_utf16_path",
+		 creg_test_file_get_key_by_utf16_path,
+		 file );
 
 		/* Clean up
 		 */
