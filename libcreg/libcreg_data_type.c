@@ -81,5 +81,5 @@ const char *libcreg_data_type_get_description(
 	 ( libcreg_data_types[ iterator ] ).description );
 }
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 

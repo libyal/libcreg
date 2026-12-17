@@ -356,6 +356,32 @@ int creg_test_key_hierarchy_entry_read_data(
 	 key_hierarchy_entry->data_offset,
 	 (size_t) 0x3c );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	/* Test regular case with verbose output enabled
+	 */
+	libcreg_notify_set_verbose(
+	 1 );
+
+	result = libcreg_key_hierarchy_entry_read_data(
+	          key_hierarchy_entry,
+	          creg_test_key_hierarchy_entry_data1,
+	          28,
+	          0,
+	          &error );
+
+	libcreg_notify_set_verbose(
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	/* Test error cases
 	 */
 	result = libcreg_key_hierarchy_entry_read_data(
@@ -510,5 +536,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
+#endif
 }

@@ -259,7 +259,7 @@ int LLVMFuzzerTestOneInput(
 
 				libcreg_key_get_sub_key_by_utf16_name(
 				 key,
-				 ( const uint16_t * ) data,
+				 (const uint16_t *) data,
 				 ( query_size / 2 ),
 				 &sub_key,
 				 NULL );
@@ -274,7 +274,7 @@ int LLVMFuzzerTestOneInput(
 
 				libcreg_key_get_sub_key_by_utf16_path(
 				 key,
-				 ( const uint16_t * ) data,
+				 (const uint16_t *) data,
 				 ( query_size / 2 ),
 				 &sub_key,
 				 NULL );
@@ -289,7 +289,7 @@ int LLVMFuzzerTestOneInput(
 
 				libcreg_key_get_value_by_utf16_name(
 				 key,
-				 ( const uint16_t * ) data,
+				 (const uint16_t *) data,
 				 ( query_size / 2 ),
 				 &value,
 				 NULL );
@@ -390,7 +390,7 @@ int LLVMFuzzerTestOneInput(
 
 						libcreg_key_get_value_by_utf16_name(
 						 sub_key,
-						 ( const uint16_t * ) data,
+						 (const uint16_t *) data,
 						 ( query_size / 2 ),
 						 &value,
 						 NULL );

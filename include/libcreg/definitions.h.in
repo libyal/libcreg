@@ -38,16 +38,19 @@
 enum LIBCREG_ACCESS_FLAGS
 {
 	LIBCREG_ACCESS_FLAG_READ			= 0x01,
-/* Reserved: not supported yet */
+	/* Reserved: not supported yet
+	 */
 	LIBCREG_ACCESS_FLAG_WRITE			= 0x02
 };
 
 /* The libcreg file access macros
  */
 #define LIBCREG_OPEN_READ				( LIBCREG_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBCREG_OPEN_WRITE				( LIBCREG_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBCREG_OPEN_READ_WRITE				( LIBCREG_ACCESS_FLAG_READ | LIBCREG_ACCESS_FLAG_WRITE )
 
 /* The key and value name separator

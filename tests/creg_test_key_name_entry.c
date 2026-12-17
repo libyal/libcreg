@@ -97,7 +97,7 @@ int creg_test_key_name_entry_initialize(
 	int result                               = 0;
 
 #if defined( HAVE_CREG_TEST_MEMORY )
-	int number_of_malloc_fail_tests          = 1;
+	int number_of_malloc_fail_tests          = 2;
 	int number_of_memset_fail_tests          = 1;
 	int test_number                          = 0;
 #endif
@@ -325,9 +325,18 @@ on_error:
 int creg_test_key_name_entry_read_data(
      void )
 {
+	uint8_t bad_val_kne[ 28 ] = {
+		0x1c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x04, 0x00, 0x01, 0x00,
+		0x00, 0x00, 0x00, 0x00, 'T', 'e', 's', 't', 0x01, 0x00, 0x00, 0x00 };
+
 	libcerror_error_t *error                 = NULL;
 	libcreg_key_name_entry_t *key_name_entry = NULL;
 	int result                               = 0;
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int number_of_malloc_fail_tests          = 4;
+	int test_number                          = 0;
+#endif
 
 	/* Test regular case with value and trailing data
 	 */
@@ -526,30 +535,24 @@ int creg_test_key_name_entry_read_data(
 
 	/* Test truncated value data after valid name (triggers on_error name cleanup)
 	 */
-	{
-		uint8_t bad_val_kne[ 28 ] = {
-			0x1c, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x04, 0x00, 0x01, 0x00,
-			0x00, 0x00, 0x00, 0x00, 'T', 'e', 's', 't', 0x01, 0x00, 0x00, 0x00 };
+	result = libcreg_key_name_entry_read_data(
+	          key_name_entry,
+	          bad_val_kne,
+	          28,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
 
-		result = libcreg_key_name_entry_read_data(
-		          key_name_entry,
-		          bad_val_kne,
-		          28,
-		          LIBCREG_CODEPAGE_WINDOWS_1252,
-		          &error );
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
 
-		CREG_TEST_ASSERT_EQUAL_INT(
-		 "result",
-		 result,
-		 -1 );
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
 
-		CREG_TEST_ASSERT_IS_NOT_NULL(
-		 "error",
-		 error );
-
-		libcerror_error_free(
-		 &error );
-	}
+	libcerror_error_free(
+	 &error );
 
 	result = libcreg_key_name_entry_read_data(
 	          key_name_entry,
@@ -645,6 +648,155 @@ int creg_test_key_name_entry_read_data(
 
 	libcerror_error_free(
 	 &error );
+
+#if defined( HAVE_DEBUG_OUTPUT )
+	/* Test regular, unused, and verbose error cases with verbose output enabled
+	 */
+	libcreg_notify_set_verbose(
+	 1 );
+
+	result = libcreg_key_name_entry_read_data(
+	          key_name_entry,
+	          creg_test_key_name_entry_data1,
+	          56,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcreg_key_name_entry_free(
+	          &key_name_entry,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_key_name_entry_initialize(
+	          &key_name_entry,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_key_name_entry_read_data(
+	          key_name_entry,
+	          creg_test_key_name_entry_unused_data,
+	          20,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcreg_key_name_entry_read_data(
+	          key_name_entry,
+	          creg_test_key_name_entry_data1,
+	          56,
+	          -1,
+	          &error );
+
+	libcreg_notify_set_verbose(
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_key_name_entry_read_data with malloc failing
+		 */
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_key_name_entry_read_data(
+		          key_name_entry,
+		          creg_test_key_name_entry_data1,
+		          56,
+		          LIBCREG_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#if defined( OPTIMIZATION_DISABLED )
+
+	/* Test libcreg_key_name_entry_read_data with memcpy failing
+	 */
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_key_name_entry_read_data(
+	          key_name_entry,
+	          creg_test_key_name_entry_data1,
+	          56,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( OPTIMIZATION_DISABLED ) */
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	/* Clean up
 	 */
@@ -938,6 +1090,38 @@ int creg_test_key_name_entry_get_name(
 	 "result",
 	 result,
 	 0 );
+
+#if defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test libcreg_key_name_entry_get_name with memcpy failing
+	 */
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_key_name_entry_get_name(
+	          key_name_entry,
+	          name,
+	          16,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
 
 	/* Test regular cases (unnamed entry)
 	 */

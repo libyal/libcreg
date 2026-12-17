@@ -67,44 +67,57 @@ int libcreg_file_open_file_io_handle(
  *   entry 3 unused (20 bytes, index=0xffff) -> total block size = 32+68+26+25+20 = 171 (0xab), file = 176+171 = 347
  */
 uint8_t creg_test_key_file_data[ 347 ] = {
-	/* 0x00: CREG file header */
+	/* 0x00: CREG file header
+	 */
 	0x43, 0x52, 0x45, 0x47, 0x01, 0x00, 0x01, 0x00, 0xb0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x20: RGKN header */
+	/* 0x20: RGKN header
+	 */
 	0x52, 0x47, 0x4b, 0x4e, 0xb0, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x40: Root (area 0x20) */
+	/* 0x40: Root (area 0x20)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
 	0x3c, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-	/* 0x5c: Software (area 0x3c) */
+	/* 0x5c: Software (area 0x3c)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
 	0x74, 0x00, 0x00, 0x00, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x78: System (area 0x58) */
+	/* 0x78: System (area 0x58)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
 	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01, 0x00, 0x00, 0x00,
-	/* 0x94: Child (area 0x74) */
+	/* 0x94: Child (area 0x74)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3c, 0x00, 0x00, 0x00,
 	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x02, 0x00, 0x00, 0x00,
-	/* 0xb0: RGDB header (size=171=0xab) */
+	/* 0xb0: RGDB header (size=171=0xab)
+	 */
 	0x52, 0x47, 0x44, 0x42, 0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* Key name entry 0: "Software", 2 values (default "Def\0", "StrVal" -> "Hello\0"), size=68=0x44 */
+	/* Key name entry 0: "Software", 2 values (default "Def\0", "StrVal" -> "Hello\0"), size=68=0x44
+	 */
 	0x44, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0x08, 0x00, 0x02, 0x00,
 	0x00, 0x00, 0x00, 0x00,
 	0x53, 0x6f, 0x66, 0x74, 0x77, 0x61, 0x72, 0x65,
-	/* Value 0: default (name_size=0, data="Def\0") */
+	/* Value 0: default (name_size=0, data="Def\0")
+	 */
 	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00,
 	0x44, 0x65, 0x66, 0x00,
-	/* Value 1: "StrVal" -> "Hello\0" */
+	/* Value 1: "StrVal" -> "Hello\0"
+	 */
 	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x06, 0x00,
 	0x53, 0x74, 0x72, 0x56, 0x61, 0x6c, 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x00,
-	/* Key name entry 1: "System", 0 values, size=26=0x1a */
+	/* Key name entry 1: "System", 0 values, size=26=0x1a
+	 */
 	0x1a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x53, 0x79, 0x73, 0x74, 0x65, 0x6d,
-	/* Key name entry 2: "Child", 0 values, size=25=0x19 */
+	/* Key name entry 2: "Child", 0 values, size=25=0x19
+	 */
 	0x19, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x43, 0x68, 0x69, 0x6c, 0x64,
-	/* Key name entry 3: unused (index=0xffff), size=20=0x14 */
+	/* Key name entry 3: unused (index=0xffff), size=20=0x14
+	 */
 	0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00 };
 
@@ -157,6 +170,10 @@ int creg_test_key_initialize(
 	libcerror_error_t *error = NULL;
 	libcreg_key_t *key       = NULL;
 	int result               = 0;
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number          = 0;
+#endif
 
 	/* Test error cases
 	 */
@@ -214,6 +231,95 @@ int creg_test_key_initialize(
 	libcerror_error_free(
 	 &error );
 
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 3;
+	     test_number++ )
+	{
+		/* Test libcreg_key_initialize with malloc failing
+		 */
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_key_initialize(
+		          &key,
+		          NULL,
+		          NULL,
+		          NULL,
+		          0x20,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NULL(
+			 "key",
+			 key );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	/* Test libcreg_key_initialize with memset failing
+	 */
+	creg_test_memset_attempts_before_fail = 0;
+
+	result = libcreg_key_initialize(
+	          &key,
+	          NULL,
+	          NULL,
+	          NULL,
+	          0x20,
+	          &error );
+
+	if( creg_test_memset_attempts_before_fail != -1 )
+	{
+		creg_test_memset_attempts_before_fail = -1;
+
+		if( error != NULL )
+		{
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NULL(
+		 "key",
+		 key );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	return( 1 );
 
 on_error:
@@ -240,17 +346,26 @@ int creg_test_key_functions(
 	uint16_t utf16_strval[ 6 ]    = { 'S', 't', 'r', 'V', 'a', 'l' };
 	uint16_t utf16_missing[ 4 ]   = { 'N', 'o', 'p', 'e' };
 
-	libbfio_handle_t *file_io_handle = NULL;
-	libcerror_error_t *error         = NULL;
-	libcreg_file_t *file             = NULL;
-	libcreg_key_t *root_key          = NULL;
-	libcreg_key_t *sub_key           = NULL;
-	libcreg_key_t *child_key         = NULL;
-	libcreg_value_t *value           = NULL;
-	off64_t offset                   = 0;
-	size_t size                      = 0;
-	int count                        = 0;
-	int result                       = 0;
+	libbfio_handle_t *file_io_handle     = NULL;
+	libcerror_error_t *error             = NULL;
+	libcreg_file_t *file                 = NULL;
+	libcreg_key_t *root_key              = NULL;
+	libcreg_key_t *sub_key               = NULL;
+	libcreg_key_t *child_key             = NULL;
+	libcreg_value_t *value               = NULL;
+	off64_t offset                       = 0;
+	size_t size                          = 0;
+	int count                            = 0;
+	int result                           = 0;
+
+#if defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT )
+	libcreg_internal_key_t *internal_key = NULL;
+	libcreg_io_handle_t *saved_io        = NULL;
+	libcreg_key_item_t *saved_item       = NULL;
+#if defined( HAVE_LIBCREG_MULTI_THREAD_SUPPORT )
+	libcthreads_read_write_lock_t *saved_lock = NULL;
+#endif
+#endif
 
 	/* Open in-memory CREG file
 	 */
@@ -259,7 +374,8 @@ int creg_test_key_functions(
 	CREG_TEST_ASSERT_EQUAL_INT( "file_open", libcreg_file_open_file_io_handle( file, file_io_handle, LIBCREG_OPEN_READ, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "get_root", libcreg_file_get_root_key( file, &root_key, &error ), 1 );
 
-	/* --- Root key (no key_name_entry) --- */
+	/* --- Root key (no key_name_entry) ---
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "root is_corrupted", libcreg_key_is_corrupted( root_key, &error ), 0 );
 	CREG_TEST_ASSERT_EQUAL_INT( "root get_offset", libcreg_key_get_offset( root_key, &offset, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT64( "root offset", offset, (int64_t) ( 0x20 + 0xb0 + 4 ) );
@@ -277,11 +393,13 @@ int creg_test_key_functions(
 	CREG_TEST_ASSERT_EQUAL_INT( "root num_sub_keys", libcreg_key_get_number_of_sub_keys( root_key, &count, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "root sub_keys", count, 2 );
 
-	/* --- Sub key by index (0 -> Software) --- */
+	/* --- Sub key by index (0 -> Software) ---
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "get_sub_key_by_index", libcreg_key_get_sub_key_by_index( root_key, 0, &sub_key, &error ), 1 );
 	CREG_TEST_ASSERT_IS_NOT_NULL( "sub_key", sub_key );
 
-	/* Name getters on named key ("Software") */
+	/* Name getters on named key ("Software")
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "sub name_size", libcreg_key_get_name_size( sub_key, &size, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_SIZE( "size", size, (size_t) 8 );
 	CREG_TEST_ASSERT_EQUAL_INT( "sub name", libcreg_key_get_name( sub_key, name_buf, 32, &error ), 1 );
@@ -295,7 +413,8 @@ int creg_test_key_functions(
 	CREG_TEST_ASSERT_EQUAL_INT( "sub utf16", libcreg_key_get_utf16_name( sub_key, utf16_buf, 32, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_UINT16( "utf16[0]", utf16_buf[ 0 ], (uint16_t) 'S' );
 
-	/* Values on "Software" (2 values: default and "StrVal") */
+	/* Values on "Software" (2 values: default and "StrVal")
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "num_values", libcreg_key_get_number_of_values( sub_key, &count, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "count", count, 2 );
 
@@ -322,7 +441,8 @@ int creg_test_key_functions(
 
 	CREG_TEST_ASSERT_EQUAL_INT( "free sub_key", libcreg_key_free( &sub_key, &error ), 1 );
 
-	/* --- Sub key by UTF-8 / UTF-16 name and path --- */
+	/* --- Sub key by UTF-8 / UTF-16 name and path ---
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_name", libcreg_key_get_sub_key_by_utf8_name( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "free", libcreg_key_free( &sub_key, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_name(miss)", libcreg_key_get_sub_key_by_utf8_name( root_key, (uint8_t *) "Nope", 4, &sub_key, &error ), 0 );
@@ -340,7 +460,8 @@ int creg_test_key_functions(
 	CREG_TEST_ASSERT_EQUAL_INT( "free", libcreg_key_free( &child_key, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_path(miss)", libcreg_key_get_sub_key_by_utf16_path( root_key, utf16_missing, 4, &child_key, &error ), 0 );
 
-	/* --- Error cases (NULL key, NULL outputs, invalid args) --- */
+	/* --- Error cases (NULL key, NULL outputs, invalid args) ---
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(NULL)", libcreg_key_is_corrupted( NULL, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "get_offset(NULL)", libcreg_key_get_offset( NULL, &offset, &error ), -1 );
@@ -452,42 +573,215 @@ int creg_test_key_functions(
 #if defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT )
 	/* Test missing internal io_handle / key_item error paths
 	 */
+	internal_key = (libcreg_internal_key_t *) root_key;
+	saved_io     = internal_key->io_handle;
+	saved_item   = internal_key->key_item;
+
+	internal_key->io_handle = NULL;
+	CREG_TEST_ASSERT_EQUAL_INT( "offset(no io)", libcreg_key_get_offset( root_key, &offset, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8_sz(no io)", libcreg_key_get_utf8_name_size( root_key, &size, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8(no io)", libcreg_key_get_utf8_name( root_key, name_buf, 32, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16_sz(no io)", libcreg_key_get_utf16_name_size( root_key, &size, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16(no io)", libcreg_key_get_utf16_name( root_key, utf16_buf, 32, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(no io)", libcreg_key_get_value_by_utf8_name( root_key, (uint8_t *) "a", 1, &value, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(no io)", libcreg_key_get_value_by_utf16_name( root_key, utf16_strval, 6, &value, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_name(no io)", libcreg_key_get_sub_key_by_utf8_name( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_path(no io)", libcreg_key_get_sub_key_by_utf8_path( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_name(no io)", libcreg_key_get_sub_key_by_utf16_name( root_key, utf16_software, 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_path(no io)", libcreg_key_get_sub_key_by_utf16_path( root_key, utf16_path, 14, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+
+	internal_key->io_handle = saved_io;
+	internal_key->key_item  = NULL;
+	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(no item)", libcreg_key_is_corrupted( root_key, &error ), -1 );
+	libcerror_error_free( &error );
+	internal_key->key_item  = saved_item;
+
+#if defined( HAVE_LIBCREG_MULTI_THREAD_SUPPORT )
+	/* Test read/write lock grab failure paths across libcreg_key functions
+	 */
+	saved_lock                    = internal_key->read_write_lock;
+	internal_key->read_write_lock = NULL;
+
+	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(lock)", libcreg_key_is_corrupted( root_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "offset(lock)", libcreg_key_get_offset( root_key, &offset, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "name_sz(lock)", libcreg_key_get_name_size( root_key, &size, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "name(lock)", libcreg_key_get_name( root_key, name_buf, 32, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8_sz(lock)", libcreg_key_get_utf8_name_size( root_key, &size, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8(lock)", libcreg_key_get_utf8_name( root_key, name_buf, 32, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16_sz(lock)", libcreg_key_get_utf16_name_size( root_key, &size, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16(lock)", libcreg_key_get_utf16_name( root_key, utf16_buf, 32, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "num_vals(lock)", libcreg_key_get_number_of_values( root_key, &count, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "val_idx(lock)", libcreg_key_get_value_by_index( root_key, 0, &value, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(lock)", libcreg_key_get_value_by_utf8_name( root_key, (uint8_t *) "a", 1, &value, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(lock)", libcreg_key_get_value_by_utf16_name( root_key, utf16_strval, 6, &value, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "num_sub(lock)", libcreg_key_get_number_of_sub_keys( root_key, &count, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_idx(lock)", libcreg_key_get_sub_key_by_index( root_key, 0, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8(lock)", libcreg_key_get_sub_key_by_utf8_name( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_p(lock)", libcreg_key_get_sub_key_by_utf8_path( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16(lock)", libcreg_key_get_sub_key_by_utf16_name( root_key, utf16_software, 8, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_p(lock)", libcreg_key_get_sub_key_by_utf16_path( root_key, utf16_path, 14, &sub_key, &error ), -1 );
+	libcerror_error_free( &error );
+
+	internal_key->read_write_lock = saved_lock;
+#endif /* defined( HAVE_LIBCREG_MULTI_THREAD_SUPPORT ) */
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	/* Test sub_key and value initialization malloc failures inside libcreg_key getters
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT( "get_sub_key_by_index", libcreg_key_get_sub_key_by_index( root_key, 0, &sub_key, &error ), 1 );
+
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_get_value_by_index(
+	     sub_key,
+	     0,
+	     &value,
+	     &error ) == -1 )
 	{
-		libcreg_internal_key_t *internal_key = (libcreg_internal_key_t *) root_key;
-		libcreg_io_handle_t *saved_io        = internal_key->io_handle;
-		libcreg_key_item_t *saved_item       = internal_key->key_item;
-
-		internal_key->io_handle = NULL;
-		CREG_TEST_ASSERT_EQUAL_INT( "offset(no io)", libcreg_key_get_offset( root_key, &offset, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf8_sz(no io)", libcreg_key_get_utf8_name_size( root_key, &size, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf8(no io)", libcreg_key_get_utf8_name( root_key, name_buf, 32, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf16_sz(no io)", libcreg_key_get_utf16_name_size( root_key, &size, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf16(no io)", libcreg_key_get_utf16_name( root_key, utf16_buf, 32, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(no io)", libcreg_key_get_value_by_utf8_name( root_key, (uint8_t *) "a", 1, &value, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(no io)", libcreg_key_get_value_by_utf16_name( root_key, utf16_strval, 6, &value, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_name(no io)", libcreg_key_get_sub_key_by_utf8_name( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "sub_utf8_path(no io)", libcreg_key_get_sub_key_by_utf8_path( root_key, (uint8_t *) "Software", 8, &sub_key, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_name(no io)", libcreg_key_get_sub_key_by_utf16_name( root_key, utf16_software, 8, &sub_key, &error ), -1 );
-		libcerror_error_free( &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16_path(no io)", libcreg_key_get_sub_key_by_utf16_path( root_key, utf16_path, 14, &sub_key, &error ), -1 );
-		libcerror_error_free( &error );
-
-		internal_key->io_handle = saved_io;
-		internal_key->key_item  = NULL;
-		CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(no item)", libcreg_key_is_corrupted( root_key, &error ), -1 );
-		libcerror_error_free( &error );
-		internal_key->key_item  = saved_item;
+		libcerror_error_free(
+		 &error );
 	}
-#endif
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( value != NULL )
+	{
+		libcreg_value_free(
+		 &value,
+		 NULL );
+	}
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_get_value_by_utf8_name(
+	     sub_key,
+	     (uint8_t *) "StrVal",
+	     6,
+	     &value,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( value != NULL )
+	{
+		libcreg_value_free(
+		 &value,
+		 NULL );
+	}
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_get_value_by_utf16_name(
+	     sub_key,
+	     utf16_strval,
+	     6,
+	     &value,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( value != NULL )
+	{
+		libcreg_value_free(
+		 &value,
+		 NULL );
+	}
+	libcreg_key_free(
+	 &sub_key,
+	 NULL );
+
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_get_sub_key_by_index(
+	     root_key,
+	     0,
+	     &sub_key,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( sub_key != NULL )
+	{
+		libcreg_key_free(
+		 &sub_key,
+		 NULL );
+	}
+	creg_test_malloc_attempts_before_fail = 12;
+
+	if( libcreg_key_get_sub_key_by_utf8_name(
+	     root_key,
+	     (uint8_t *) "Software",
+	     8,
+	     &sub_key,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( sub_key != NULL )
+	{
+		libcreg_key_free(
+		 &sub_key,
+		 NULL );
+	}
+	creg_test_malloc_attempts_before_fail = 12;
+
+	if( libcreg_key_get_sub_key_by_utf16_name(
+	     root_key,
+	     utf16_software,
+	     8,
+	     &sub_key,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	if( sub_key != NULL )
+	{
+		libcreg_key_free(
+		 &sub_key,
+		 NULL );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+#endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
 
 	/* Clean up
 	 */

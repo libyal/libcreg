@@ -89,7 +89,12 @@ int libcreg_key_hierarchy_entry_initialize(
 		 "%s: unable to clear key hierarchy entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *key_hierarchy_entry );
+
+		*key_hierarchy_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -141,7 +146,7 @@ int libcreg_key_hierarchy_entry_read_data(
      libcreg_key_hierarchy_entry_t *key_hierarchy_entry,
      const uint8_t *data,
      size_t data_size,
-     size_t data_offset,
+     size_t data_offset LIBCREG_ATTRIBUTE_UNUSED,
      libcerror_error_t **error )
 {
 	static char *function = "libcreg_key_hierarchy_entry_read_data";
@@ -149,7 +154,7 @@ int libcreg_key_hierarchy_entry_read_data(
 #if defined( HAVE_DEBUG_OUTPUT )
 	uint32_t value_32bit  = 0;
 #else
-	LIBCREG_UNREFERENCED_PARAMETER( data_offset );
+	LIBCREG_UNREFERENCED_PARAMETER( data_offset )
 #endif
 
 	if( key_hierarchy_entry == NULL )

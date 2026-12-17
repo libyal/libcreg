@@ -32,6 +32,7 @@
 #include "creg_test_libcerror.h"
 #include "creg_test_libcreg.h"
 #include "creg_test_macros.h"
+#include "creg_test_memory.h"
 #include "creg_test_unused.h"
 
 #include "../libcreg/libcreg_debug.h"
@@ -109,6 +110,40 @@ int creg_test_debug_print_string_value(
 
 	libcerror_error_free(
 	 &error );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	/* Test libcreg_debug_print_string_value with malloc failing
+	 */
+	creg_test_malloc_attempts_before_fail = 0;
+
+	result = libcreg_debug_print_string_value(
+	          "creg_test_debug_print_string_value",
+	          "name",
+	          byte_stream,
+	          8,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	if( creg_test_malloc_attempts_before_fail != -1 )
+	{
+		creg_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	return( 1 );
 

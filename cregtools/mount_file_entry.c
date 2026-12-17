@@ -30,10 +30,10 @@
 #include <sys/stat.h>
 #endif
 
-#include "mount_file_entry.h"
-#include "mount_file_system.h"
 #include "cregtools_libcerror.h"
 #include "cregtools_libcreg.h"
+#include "mount_file_entry.h"
+#include "mount_file_system.h"
 
 #if !defined( S_IFDIR )
 #define S_IFDIR 0x4000
@@ -329,7 +329,8 @@ int mount_file_entry_get_parent_file_entry(
 
 		return( -1 );
 	}
-/* TODO implement get_parent function */
+	/* TODO implement get_parent function
+	 */
 
 	return( 1 );
 }

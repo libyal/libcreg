@@ -60,7 +60,7 @@ void cregexport_signal_handler(
       cregtools_signal_t signal CREGTOOLS_ATTRIBUTE_UNUSED )
 {
 	libcerror_error_t *error = NULL;
-	static char *function   = "cregexport_signal_handler";
+	static char *function    = "cregexport_signal_handler";
 
 	CREGTOOLS_UNREFERENCED_PARAMETER( signal )
 

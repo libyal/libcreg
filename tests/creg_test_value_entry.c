@@ -288,9 +288,26 @@ on_error:
 int creg_test_value_entry_read_data(
      void )
 {
+	uint8_t bad_name_size_data[ 24 ] = {
+		0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00,
+		'T', 'e', 's', 't', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
+	uint8_t bad_data_size_data[ 24 ] = {
+		0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x64, 0x00,
+		'T', 'e', 's', 't', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+
 	libcerror_error_t *error           = NULL;
 	libcreg_value_entry_t *value_entry = NULL;
 	int result                         = 0;
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int number_of_malloc_fail_tests    = 2;
+	int test_number                    = 0;
+
+#if defined( OPTIMIZATION_DISABLED )
+	int number_of_memcpy_fail_tests    = 2;
+#endif
+#endif
 
 	/* Initialize test
 	 */
@@ -476,56 +493,45 @@ int creg_test_value_entry_read_data(
 
 	/* Test name_size exceeding remaining data size
 	 */
-	{
-		uint8_t bad_name_size_data[ 24 ] = {
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x64, 0x00, 0x00, 0x00,
-			'T', 'e', 's', 't', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+	result = libcreg_value_entry_read_data(
+	          value_entry,
+	          bad_name_size_data,
+	          24,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
 
-		result = libcreg_value_entry_read_data(
-		          value_entry,
-		          bad_name_size_data,
-		          24,
-		          LIBCREG_CODEPAGE_WINDOWS_1252,
-		          &error );
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
 
-		CREG_TEST_ASSERT_EQUAL_INT(
-		 "result",
-		 result,
-		 -1 );
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
 
-		CREG_TEST_ASSERT_IS_NOT_NULL(
-		 "error",
-		 error );
+	libcerror_error_free(
+	 &error );
 
-		libcerror_error_free(
-		 &error );
-	}
 	/* Test data_size exceeding remaining data size (after valid name allocation)
 	 */
-	{
-		uint8_t bad_data_size_data[ 24 ] = {
-			0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x04, 0x00, 0x64, 0x00,
-			'T', 'e', 's', 't', 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
+	result = libcreg_value_entry_read_data(
+	          value_entry,
+	          bad_data_size_data,
+	          24,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
 
-		result = libcreg_value_entry_read_data(
-		          value_entry,
-		          bad_data_size_data,
-		          24,
-		          LIBCREG_CODEPAGE_WINDOWS_1252,
-		          &error );
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
 
-		CREG_TEST_ASSERT_EQUAL_INT(
-		 "result",
-		 result,
-		 -1 );
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
 
-		CREG_TEST_ASSERT_IS_NOT_NULL(
-		 "error",
-		 error );
-
-		libcerror_error_free(
-		 &error );
-	}
+	libcerror_error_free(
+	 &error );
 
 	/* Test data size smaller than total entry size
 	 */
@@ -547,6 +553,146 @@ int creg_test_value_entry_read_data(
 
 	libcerror_error_free(
 	 &error );
+
+#if defined( HAVE_DEBUG_OUTPUT )
+	/* Test regular case with verbose output enabled
+	 */
+	libcreg_notify_set_verbose(
+	 1 );
+
+	result = libcreg_value_entry_read_data(
+	          value_entry,
+	          creg_test_value_entry_data1,
+	          24,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcreg_value_entry_free(
+	          &value_entry,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_value_entry_initialize(
+	          &value_entry,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test verbose print error with invalid codepage
+	 */
+	result = libcreg_value_entry_read_data(
+	          value_entry,
+	          creg_test_value_entry_data1,
+	          24,
+	          -1,
+	          &error );
+
+	libcreg_notify_set_verbose(
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_value_entry_read_data with malloc failing
+		 */
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_value_entry_read_data(
+		          value_entry,
+		          creg_test_value_entry_data1,
+		          24,
+		          LIBCREG_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#if defined( OPTIMIZATION_DISABLED )
+
+	for( test_number = 0;
+	     test_number < number_of_memcpy_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_value_entry_read_data with memcpy failing
+		 */
+		creg_test_memcpy_attempts_before_fail = test_number;
+
+		result = libcreg_value_entry_read_data(
+		          value_entry,
+		          creg_test_value_entry_data1,
+		          24,
+		          LIBCREG_CODEPAGE_WINDOWS_1252,
+		          &error );
+
+		if( creg_test_memcpy_attempts_before_fail != -1 )
+		{
+			creg_test_memcpy_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( OPTIMIZATION_DISABLED ) */
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	/* Clean up
 	 */

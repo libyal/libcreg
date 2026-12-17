@@ -104,7 +104,10 @@ int libcreg_file_initialize(
 		 "%s: unable to clear file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file );
+
+		return( -1 );
 	}
 	if( libcreg_io_handle_initialize(
 	     &( internal_file->io_handle ),
@@ -141,6 +144,12 @@ int libcreg_file_initialize(
 on_error:
 	if( internal_file != NULL )
 	{
+		if( internal_file->io_handle != NULL )
+		{
+			libcreg_io_handle_free(
+			 &( internal_file->io_handle ),
+			 NULL );
+		}
 		memory_free(
 		 internal_file );
 	}
@@ -761,7 +770,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 	}
 	return( -1 );
 }
@@ -1092,7 +1101,8 @@ int libcreg_internal_file_open_read(
 
 				goto on_error;
 			}
-/* TODO free & clone function */
+			/* TODO free & clone function
+			 */
 		}
 	}
 	return( 1 );
@@ -1576,7 +1586,8 @@ int libcreg_file_get_root_key(
 
 		return( -1 );
 	}
-/* TODO implement thread lock */
+	/* TODO implement thread lock
+	 */
 	if( libcreg_key_initialize(
 	     root_key,
 	     internal_file->io_handle,
@@ -1704,7 +1715,7 @@ int libcreg_file_get_key_by_utf8_path(
 	          utf8_string_length,
 	          internal_file->io_handle->ascii_codepage,
 	          key,
-		  error );
+	          error );
 
 	if( result == -1 )
 	{
@@ -1842,7 +1853,7 @@ int libcreg_file_get_key_by_utf16_path(
 	          utf16_string_length,
 	          internal_file->io_handle->ascii_codepage,
 	          key,
-		  error );
+	          error );
 
 	if( result == -1 )
 	{

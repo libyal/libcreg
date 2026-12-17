@@ -92,7 +92,12 @@ int mount_handle_initialize(
 		 "%s: unable to clear mount handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *mount_handle );
+
+		*mount_handle = NULL;
+
+		return( -1 );
 	}
 	if( mount_file_system_initialize(
 	     &( ( *mount_handle )->file_system ),
@@ -569,14 +574,14 @@ int mount_handle_get_file_entry_by_path(
 		{
 #if defined( WINAPI )
 			result = system_string_compare_no_case(
-				  &( path[ path_index + 1 ] ),
-				  _SYSTEM_STRING( "(values)" ),
-				  8 );
+			          &( path[ path_index + 1 ] ),
+			          _SYSTEM_STRING( "(values)" ),
+			          8 );
 #else
 			result = system_string_compare(
-				  &( path[ path_index + 1 ] ),
-				  _SYSTEM_STRING( "(values)" ),
-				  8 );
+			          &( path[ path_index + 1 ] ),
+			          _SYSTEM_STRING( "(values)" ),
+			          8 );
 #endif
 			if( result == 0 )
 			{

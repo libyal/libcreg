@@ -100,7 +100,12 @@ int libcreg_key_navigation_initialize(
 		 "%s: unable to clear key navigation.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *key_navigation );
+
+		*key_navigation = NULL;
+
+		return( -1 );
 	}
 	( *key_navigation )->io_handle = io_handle;
 
@@ -404,7 +409,8 @@ int libcreg_key_navigation_read_file_io_handle(
 	}
 	data_size -= sizeof( creg_key_navigation_header_t );
 
-/* TODO clone function ? */
+	/* TODO clone function ?
+	 */
 	if( libfdata_area_initialize(
 	     &( key_navigation->key_hierarchy_area ),
 	     (size64_t) sizeof( creg_key_hierarchy_entry_t ),
@@ -609,7 +615,8 @@ int libcreg_key_navigation_read_data_blocks(
 		}
 		else if( result == 0 )
 		{
-/* TODO mark file as corrupted */
+			/* TODO mark file as corrupted
+			 */
 			if( data_block_index != 0 )
 			{
 				libcerror_error_set(

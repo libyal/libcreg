@@ -496,6 +496,31 @@ int creg_test_io_handle_read_file_header(
 	 "error",
 	 error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	/* Test regular case with verbose output enabled
+	 */
+	libcreg_notify_set_verbose(
+	 1 );
+
+	result = libcreg_io_handle_read_file_header(
+	          io_handle,
+	          file_io_handle,
+	          &number_of_data_blocks,
+	          &error );
+
+	libcreg_notify_set_verbose(
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	/* Test error cases
 	 */
 	result = libcreg_io_handle_read_file_header(
@@ -747,6 +772,103 @@ int creg_test_io_handle_read_key_hierarchy_entry(
 	 key_hierarchy_entry->name_hash,
 	 (uint32_t) 0x12345678UL );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	/* Test regular case with verbose output enabled
+	 */
+	libcreg_notify_set_verbose(
+	 1 );
+
+	result = libcreg_io_handle_read_key_hierarchy_entry(
+	          NULL,
+	          file_io_handle,
+	          area,
+	          (libfdata_cache_t *) cache,
+	          0x20,
+	          0,
+	          0x40,
+	          28,
+	          0,
+	          0,
+	          &error );
+
+	libcreg_notify_set_verbose(
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	/* Test libcreg_io_handle_read_key_hierarchy_entry with malloc failing
+	 */
+	creg_test_malloc_attempts_before_fail = 0;
+
+	result = libcreg_io_handle_read_key_hierarchy_entry(
+	          NULL,
+	          file_io_handle,
+	          area,
+	          (libfdata_cache_t *) cache,
+	          0x20,
+	          0,
+	          0x40,
+	          28,
+	          0,
+	          0,
+	          &error );
+
+	if( creg_test_malloc_attempts_before_fail != -1 )
+	{
+		creg_test_malloc_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
+	/* Test set_element_value_at_offset failure with NULL cache
+	 */
+	result = libcreg_io_handle_read_key_hierarchy_entry(
+	          NULL,
+	          file_io_handle,
+	          area,
+	          NULL,
+	          0x20,
+	          0,
+	          0x40,
+	          28,
+	          0,
+	          0,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
 	/* Test direct error cases
 	 */
 	result = libcreg_io_handle_read_key_hierarchy_entry(
@@ -939,5 +1061,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
+#endif
 }

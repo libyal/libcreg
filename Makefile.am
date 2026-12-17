@@ -66,9 +66,9 @@ DISTCLEANFILES = \
 	config.log \
 	libcreg.pc \
 	libcreg.spec \
+	po/Makevars \
 	Makefile \
-	Makefile.in \
-	po/Makevars
+	Makefile.in
 
 pkgconfigdir = $(libdir)/pkgconfig
 

@@ -233,32 +233,228 @@ int creg_test_value_type_binary_data(
 	uint8_t out_buf[ 8 ];
 	libcerror_error_t *error = NULL;
 	size_t size              = 0;
+	int result               = 0;
 
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_sz", libcreg_value_type_get_binary_data_size( bin_data, 4, &size, &error ), 1 );
-	CREG_TEST_ASSERT_EQUAL_SIZE( "size", size, (size_t) 4 );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_sz(NULL data)", libcreg_value_type_get_binary_data_size( NULL, 0, &size, &error ), 1 );
-	CREG_TEST_ASSERT_EQUAL_SIZE( "size", size, (size_t) 0 );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_sz(NULL out)", libcreg_value_type_get_binary_data_size( bin_data, 4, NULL, &error ), -1 );
-	libcerror_error_free( &error );
+	/* Test regular cases
+	 */
+	result = libcreg_value_type_get_binary_data_size(
+	          bin_data,
+	          4,
+	          &size,
+	          &error );
 
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp", libcreg_value_type_copy_to_binary_data( bin_data, 4, out_buf, 8, &error ), 1 );
-	CREG_TEST_ASSERT_EQUAL_INT( "cmp", memory_compare( out_buf, bin_data, 4 ), 0 );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp(NULL data)", libcreg_value_type_copy_to_binary_data( NULL, 0, out_buf, 8, &error ), 1 );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp(NULL buf)", libcreg_value_type_copy_to_binary_data( bin_data, 4, NULL, 8, &error ), -1 );
-	libcerror_error_free( &error );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp(sz 0)", libcreg_value_type_copy_to_binary_data( bin_data, 4, out_buf, 0, &error ), -1 );
-	libcerror_error_free( &error );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp(sz max)", libcreg_value_type_copy_to_binary_data( bin_data, 4, out_buf, (size_t) SSIZE_MAX + 1, &error ), -1 );
-	libcerror_error_free( &error );
-	CREG_TEST_ASSERT_EQUAL_INT( "bin_cp(too small)", libcreg_value_type_copy_to_binary_data( bin_data, 4, out_buf, 2, &error ), -1 );
-	libcerror_error_free( &error );
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_EQUAL_SIZE(
+	 "size",
+	 size,
+	 (size_t) 4 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcreg_value_type_get_binary_data_size(
+	          NULL,
+	          0,
+	          &size,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_EQUAL_SIZE(
+	 "size",
+	 size,
+	 (size_t) 0 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          out_buf,
+	          8,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = memory_compare(
+	          out_buf,
+	          bin_data,
+	          4 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          NULL,
+	          0,
+	          out_buf,
+	          8,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	/* Test error cases
+	 */
+	result = libcreg_value_type_get_binary_data_size(
+	          bin_data,
+	          4,
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          NULL,
+	          8,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          out_buf,
+	          0,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          out_buf,
+	          (size_t) SSIZE_MAX + 1,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          out_buf,
+	          2,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "error",
+	 error );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test libcreg_value_type_copy_to_binary_data with memcpy failing
+	 */
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_value_type_copy_to_binary_data(
+	          bin_data,
+	          4,
+	          out_buf,
+	          8,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
 
 	return( 1 );
 
 on_error:
 	if( error != NULL )
 	{
-		libcerror_error_free( &error );
+		libcerror_error_free(
+		 &error );
 	}
 	return( 0 );
 }
@@ -307,5 +503,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
+#endif
 }

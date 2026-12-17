@@ -1115,7 +1115,8 @@ int creg_test_value_typed_getters(
 
 	CREG_TEST_ASSERT_EQUAL_INT( "result", result, 1 );
 
-	/* --- 32-bit LE --- */
+	/* --- 32-bit LE ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_32bit_le_data,
@@ -1134,7 +1135,8 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "result", result, 1 );
 	CREG_TEST_ASSERT_EQUAL_UINT32( "value_32bit", value_32bit, (uint32_t) 0x12345678UL );
 
-	/* Wrong type errors on 32-bit value */
+	/* Wrong type errors on 32-bit value
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "64bit on 32bit", libcreg_value_get_value_64bit( value, &value_64bit, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "utf8_size on 32bit", libcreg_value_get_value_utf8_string_size( value, &size, &error ), -1 );
@@ -1150,7 +1152,8 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "bin on 32bit", libcreg_value_get_value_binary_data( value, buffer, 32, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* NULL value / missing value_entry on 32bit and 64bit */
+	/* NULL value / missing value_entry on 32bit and 64bit
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "32bit(NULL)", libcreg_value_get_value_32bit( NULL, &value_32bit, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "64bit(NULL)", libcreg_value_get_value_64bit( NULL, &value_64bit, &error ), -1 );
@@ -1167,7 +1170,8 @@ int creg_test_value_typed_getters(
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- 32-bit BE over-sized (6 bytes -> corrupted + truncated to 4) --- */
+	/* --- 32-bit BE over-sized (6 bytes -> corrupted + truncated to 4) ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_32bit_be_over_data,
@@ -1190,7 +1194,8 @@ int creg_test_value_typed_getters(
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- 32-bit short (2 bytes -> corrupted + fails) --- */
+	/* --- 32-bit short (2 bytes -> corrupted + fails) ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_32bit_short_data,
@@ -1212,7 +1217,8 @@ int creg_test_value_typed_getters(
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- 64-bit LE --- */
+	/* --- 64-bit LE ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_64bit_le_data,
@@ -1231,14 +1237,16 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "result", result, 1 );
 	CREG_TEST_ASSERT_EQUAL_UINT64( "value_64bit", value_64bit, (uint64_t) 0x0123456789abcdefULL );
 
-	/* Wrong type for 32-bit on 64-bit */
+	/* Wrong type for 32-bit on 64-bit
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "32bit on 64bit", libcreg_value_get_value_32bit( value, &value_32bit, &error ), -1 );
 	libcerror_error_free( &error );
 
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- 64-bit over-sized (10 bytes -> corrupted + truncated to 8) --- */
+	/* --- 64-bit over-sized (10 bytes -> corrupted + truncated to 8) ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_64bit_over_data,
@@ -1261,7 +1269,8 @@ int creg_test_value_typed_getters(
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- 64-bit short (4 bytes -> corrupted + fails) --- */
+	/* --- 64-bit short (4 bytes -> corrupted + fails) ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_64bit_short_data,
@@ -1283,7 +1292,8 @@ int creg_test_value_typed_getters(
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- String value (UTF-8 and UTF-16) --- */
+	/* --- String value (UTF-8 and UTF-16) ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_string_data,
@@ -1306,7 +1316,8 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "utf16", libcreg_value_get_value_utf16_string( value, utf16_buffer, 32, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_UINT16( "utf16[0]", utf16_buffer[ 0 ], (uint16_t) 'H' );
 
-	/* Test error cases on string getters */
+	/* Test error cases on string getters
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "utf8_size(NULL)", libcreg_value_get_value_utf8_string_size( NULL, &size, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "utf8_size(NULL size)", libcreg_value_get_value_utf8_string_size( value, NULL, &error ), -1 );
@@ -1324,10 +1335,143 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "utf16(too small)", libcreg_value_get_value_utf16_string( value, utf16_buffer, 2, &error ), -1 );
 	libcerror_error_free( &error );
 
+	/* Test invalid codepage conversion errors on name and string getters
+	 */
+	io_handle->ascii_codepage = -1;
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf8_name_size(bad cp)",
+	 libcreg_value_get_utf8_name_size(
+	  value,
+	  &size,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf16_name_size(bad cp)",
+	 libcreg_value_get_utf16_name_size(
+	  value,
+	  &size,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf8_str_size(bad cp)",
+	 libcreg_value_get_value_utf8_string_size(
+	  value,
+	  &size,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf8_str(bad cp)",
+	 libcreg_value_get_value_utf8_string(
+	  value,
+	  buffer,
+	  32,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf16_str_size(bad cp)",
+	 libcreg_value_get_value_utf16_string_size(
+	  value,
+	  &size,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "utf16_str(bad cp)",
+	 libcreg_value_get_value_utf16_string(
+	  value,
+	  utf16_buffer,
+	  32,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	io_handle->ascii_codepage = LIBCREG_CODEPAGE_WINDOWS_1252;
+
+#if defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test memcpy failure in libcreg_value_get_name and libcreg_value_get_value_data
+	 */
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_value_get_name(
+	          value,
+	          buffer,
+	          32,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_value_get_value_data(
+	          value,
+	          buffer,
+	          32,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
+
 	libcreg_value_free( &value, NULL );
 	libcreg_value_entry_free( &value_entry, NULL );
 
-	/* --- Binary value --- */
+	/* --- Binary value ---
+	 */
 	result = creg_test_value_create_from_data(
 	          io_handle,
 	          creg_test_value_binary_data,
@@ -1354,7 +1498,120 @@ int creg_test_value_typed_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "bin(too small)", libcreg_value_get_value_binary_data( value, buffer, 2, &error ), -1 );
 	libcerror_error_free( &error );
 
+#if defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED )
+
+	/* Test memcpy failure in libcreg_value_get_value_binary_data
+	 */
+	creg_test_memcpy_attempts_before_fail = 0;
+
+	result = libcreg_value_get_value_binary_data(
+	          value,
+	          buffer,
+	          32,
+	          &error );
+
+	if( creg_test_memcpy_attempts_before_fail != -1 )
+	{
+		creg_test_memcpy_attempts_before_fail = -1;
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) && defined( OPTIMIZATION_DISABLED ) */
+
 	libcreg_value_free( &value, NULL );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	/* Test malloc and memset failure in libcreg_value_initialize
+	 */
+	creg_test_malloc_attempts_before_fail = 0;
+
+	result = libcreg_value_initialize(
+	          &value,
+	          io_handle,
+	          value_entry,
+	          &error );
+
+	if( creg_test_malloc_attempts_before_fail != -1 )
+	{
+		creg_test_malloc_attempts_before_fail = -1;
+
+		if( value != NULL )
+		{
+			libcreg_value_free(
+			 &value,
+			 NULL );
+		}
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NULL(
+		 "value",
+		 value );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_memset_attempts_before_fail = 0;
+
+	result = libcreg_value_initialize(
+	          &value,
+	          io_handle,
+	          value_entry,
+	          &error );
+
+	if( creg_test_memset_attempts_before_fail != -1 )
+	{
+		creg_test_memset_attempts_before_fail = -1;
+
+		if( value != NULL )
+		{
+			libcreg_value_free(
+			 &value,
+			 NULL );
+		}
+	}
+	else
+	{
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		CREG_TEST_ASSERT_IS_NULL(
+		 "value",
+		 value );
+
+		CREG_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	libcreg_value_entry_free( &value_entry, NULL );
 
 	libcreg_io_handle_free( &io_handle, NULL );

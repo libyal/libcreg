@@ -347,7 +347,8 @@ int libcreg_key_name_entry_read_data(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO refactor */
+	/* TODO refactor
+	 */
 
 #if SIZEOF_SIZE_T <= 4
 	if( ( used_size < sizeof( creg_key_name_entry_t ) )

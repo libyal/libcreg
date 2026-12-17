@@ -26,8 +26,8 @@
 #include <types.h>
 
 #include "libcreg_extern.h"
-#include "libcreg_libcerror.h"
 #include "libcreg_libbfio.h"
+#include "libcreg_libcerror.h"
 
 #if defined( __cplusplus )
 extern "C" {

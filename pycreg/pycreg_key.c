@@ -911,11 +911,11 @@ PyObject *pycreg_key_get_value_by_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libcreg_key_get_value_by_utf8_name(
-	           pycreg_key->key,
-	           (uint8_t *) value_name,
-	           value_name_length,
-	           &value,
-	           &error );
+	          pycreg_key->key,
+	          (uint8_t *) value_name,
+	          value_name_length,
+	          &value,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 

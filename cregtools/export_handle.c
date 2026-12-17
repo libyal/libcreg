@@ -26,11 +26,11 @@
 #include <types.h>
 #include <wide_string.h>
 
-#include "export_handle.h"
-#include "log_handle.h"
 #include "cregtools_libcerror.h"
 #include "cregtools_libclocale.h"
 #include "cregtools_libcreg.h"
+#include "export_handle.h"
+#include "log_handle.h"
 
 #define EXPORT_HANDLE_NOTIFY_STREAM	stdout
 
@@ -92,7 +92,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( libcreg_file_initialize(
 	     &( ( *export_handle )->input_file ),
@@ -316,9 +321,9 @@ int export_handle_print_data(
 			if( byte_iterator % 16 == 0 )
 			{
 				print_count = fprintf(
-					       stream,
-					       "%.8" PRIzx ": ",
-					       byte_iterator );
+				               stream,
+				               "%.8" PRIzx ": ",
+				               byte_iterator );
 
 				if( print_count <= -1 )
 				{
@@ -327,9 +332,9 @@ int export_handle_print_data(
 				total_print_count += print_count;
 			}
 			print_count = fprintf(
-				       stream,
-				       "%.2" PRIx8 " ",
-				       data[ byte_iterator++ ] );
+			               stream,
+			               "%.2" PRIx8 " ",
+			               data[ byte_iterator++ ] );
 
 			if( print_count <= -1 )
 			{
@@ -344,8 +349,8 @@ int export_handle_print_data(
 			else if( byte_iterator % 8 == 0 )
 			{
 				print_count = fprintf(
-					       stream,
-					       " " );
+				               stream,
+				               " " );
 
 				if( print_count <= -1 )
 				{
@@ -359,8 +364,8 @@ int export_handle_print_data(
 			byte_iterator++;
 
 			print_count = fprintf(
-				       stream,
-				       "   " );
+			               stream,
+			               "   " );
 
 			if( print_count <= -1 )
 			{
@@ -372,8 +377,8 @@ int export_handle_print_data(
 			 && ( byte_iterator % 16 != 0 ) )
 			{
 				print_count = fprintf(
-					       stream,
-					       " " );
+				               stream,
+				               " " );
 
 				if( print_count <= -1 )
 				{
@@ -383,8 +388,8 @@ int export_handle_print_data(
 			}
 		}
 		print_count = fprintf(
-			       stream,
-			       "  " );
+		               stream,
+		               "  " );
 
 		if( print_count <= -1 )
 		{
@@ -400,15 +405,15 @@ int export_handle_print_data(
 			 && ( data[ byte_iterator ] <= 0x7e ) )
 			{
 				print_count = fprintf(
-					       stream,
-					       "%c",
-					       (char) data[ byte_iterator ] );
+				               stream,
+				               "%c",
+				               (char) data[ byte_iterator ] );
 			}
 			else
 			{
 				print_count = fprintf(
-					       stream,
-					       "." );
+				               stream,
+				               "." );
 			}
 			if( print_count <= -1 )
 			{
@@ -425,8 +430,8 @@ int export_handle_print_data(
 			else if( byte_iterator % 8 == 0 )
 			{
 				print_count = fprintf(
-					       stream,
-					       " " );
+				               stream,
+				               " " );
 
 				if( print_count <= -1 )
 				{
@@ -436,8 +441,8 @@ int export_handle_print_data(
 			}
 		}
 		print_count = fprintf(
-			       stream,
-			       "\n" );
+		               stream,
+		               "\n" );
 
 		if( print_count <= -1 )
 		{
@@ -448,8 +453,8 @@ int export_handle_print_data(
 		data_iterator = byte_iterator;
 	}
 	print_count = fprintf(
-		       stream,
-		       "\n" );
+	               stream,
+	               "\n" );
 
 	if( print_count <= -1 )
 	{
@@ -1006,14 +1011,14 @@ int export_handle_export_key(
 			case LIBCREG_VALUE_TYPE_EXPANDABLE_STRING:
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 				result = libcreg_value_get_value_utf16_string_size(
-					  value,
-					  &value_string_size,
-					  error );
+				          value,
+				          &value_string_size,
+				          error );
 #else
 				result = libcreg_value_get_value_utf8_string_size(
-					  value,
-					  &value_string_size,
-					  error );
+				          value,
+				          &value_string_size,
+				          error );
 #endif
 				if( result != 1 )
 				{
@@ -1040,7 +1045,7 @@ int export_handle_export_key(
 							goto on_error;
 						}
 						value_string = system_string_allocate(
-								value_string_size );
+						                value_string_size );
 
 						if( value_string == NULL )
 						{
@@ -1055,16 +1060,16 @@ int export_handle_export_key(
 						}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 						result = libcreg_value_get_value_utf16_string(
-							  value,
-							  (uint16_t *) value_string,
-							  value_string_size,
-							  error );
+						          value,
+						          (uint16_t *) value_string,
+						          value_string_size,
+						          error );
 #else
 						result = libcreg_value_get_value_utf8_string(
-							  value,
-							  (uint8_t *) value_string,
-							  value_string_size,
-							  error );
+						          value,
+						          (uint8_t *) value_string,
+						          value_string_size,
+						          error );
 #endif
 						if( result != 1 )
 						{
@@ -1095,9 +1100,9 @@ int export_handle_export_key(
 
 /* TODO implement
 					result = libcreg_value_get_name_size(
-						  value,
-						  &expected_data_size,
-						  error );
+					          value,
+					          &expected_data_size,
+					          error );
 
 					if( result != 1 )
 					{
@@ -1187,7 +1192,7 @@ int export_handle_export_key(
 			if( data_size > 0 )
 			{
 				data = (uint8_t *) memory_allocate(
-						    sizeof( uint8_t ) * data_size );
+				                    sizeof( uint8_t ) * data_size );
 
 				if( data == NULL )
 				{
@@ -1220,11 +1225,11 @@ int export_handle_export_key(
 				 "Data:\n" );
 
 				print_count = export_handle_print_data(
-					       export_handle,
-					       export_handle->notify_stream,
-					       data,
-					       data_size,
-					       error );
+				               export_handle,
+				               export_handle->notify_stream,
+				               data,
+				               data_size,
+				               error );
 
 				if( print_count == -1 )
 				{

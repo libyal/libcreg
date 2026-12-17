@@ -824,7 +824,7 @@ int libcreg_key_get_utf16_name(
      libcerror_error_t **error )
 {
 	libcreg_internal_key_t *internal_key = NULL;
-	static char *function                = "libcreg_value_get_utf16_name";
+	static char *function                = "libcreg_key_get_utf16_name";
 	int result                           = 1;
 
 	if( key == NULL )
@@ -1488,7 +1488,7 @@ int libcreg_key_get_sub_key_by_index(
 #endif
 	if( libcreg_key_item_get_sub_key_descriptor_by_index(
 	     internal_key->key_item,
-             sub_key_index,
+	     sub_key_index,
 	     &sub_key_descriptor,
 	     error ) != 1 )
 	{
@@ -1638,12 +1638,12 @@ int libcreg_key_get_sub_key_by_utf8_name(
 			result = -1;
 		}
 		else if( libcreg_key_initialize(
-			  sub_key,
-			  internal_key->io_handle,
-			  internal_key->file_io_handle,
-			  internal_key->key_navigation,
-			  sub_key_descriptor->key_offset,
-			  error ) != 1 )
+		          sub_key,
+		          internal_key->io_handle,
+		          internal_key->file_io_handle,
+		          internal_key->key_navigation,
+		          sub_key_descriptor->key_offset,
+		          error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -1736,7 +1736,7 @@ int libcreg_key_get_sub_key_by_utf8_path(
 	          utf8_string_length,
 	          internal_key->io_handle->ascii_codepage,
 	          sub_key,
-		  error );
+	          error );
 
 	if( result == -1 )
 	{
@@ -1856,12 +1856,12 @@ int libcreg_key_get_sub_key_by_utf16_name(
 			result = -1;
 		}
 		else if( libcreg_key_initialize(
-			  sub_key,
-			  internal_key->io_handle,
-			  internal_key->file_io_handle,
-			  internal_key->key_navigation,
-			  sub_key_descriptor->key_offset,
-			  error ) != 1 )
+		          sub_key,
+		          internal_key->io_handle,
+		          internal_key->file_io_handle,
+		          internal_key->key_navigation,
+		          sub_key_descriptor->key_offset,
+		          error ) != 1 )
 		{
 			libcerror_error_set(
 			 error,
@@ -1954,7 +1954,7 @@ int libcreg_key_get_sub_key_by_utf16_path(
 	          utf16_string_length,
 	          internal_key->io_handle->ascii_codepage,
 	          sub_key,
-		  error );
+	          error );
 
 	if( result == -1 )
 	{

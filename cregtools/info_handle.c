@@ -93,7 +93,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libcreg_file_initialize(
 	     &( ( *info_handle )->input_file ),
@@ -1005,7 +1010,7 @@ int info_handle_key_value_hierarchy_fprint(
      libcerror_error_t **error )
 {
 	libcreg_key_t *root_key = NULL;
-	static char *function   = "info_handle_file_fprint";
+	static char *function   = "info_handle_key_value_hierarchy_fprint";
 	int result              = 0;
 
 	if( info_handle == NULL )
@@ -1139,7 +1144,8 @@ int info_handle_file_fprint(
 	 major_version,
 	 minor_version );
 
-/* TODO calculate number of keys and values */
+	/* TODO calculate number of keys and values
+	 */
 
 	fprintf(
 	 info_handle->notify_stream,

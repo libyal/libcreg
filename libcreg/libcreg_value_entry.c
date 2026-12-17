@@ -96,7 +96,12 @@ int libcreg_value_entry_initialize(
 		 "%s: unable to clear value entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *value_entry );
+
+		*value_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -422,7 +427,8 @@ int libcreg_value_entry_read_data(
 		}
 #endif
 	}
-/* TODO trailing data */
+	/* TODO trailing data
+	 */
 	return( 1 );
 
 on_error:

@@ -77,7 +77,7 @@ int libcreg_error_sprint(
  */
 int libcreg_error_backtrace_fprint(
      libcreg_error_t *error,
-      FILE *stream )
+     FILE *stream )
 {
 	int print_count = 0;
 

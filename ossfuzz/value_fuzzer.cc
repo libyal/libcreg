@@ -414,7 +414,7 @@ int LLVMFuzzerTestOneInput(
 					{
 						libcreg_key_get_value_by_utf16_name(
 						 sub_key,
-						 ( const uint16_t * ) data,
+						 (const uint16_t *) data,
 						 ( query_size / 2 ),
 						 &value,
 						 NULL );

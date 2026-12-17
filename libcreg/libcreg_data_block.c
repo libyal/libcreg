@@ -338,7 +338,8 @@ int libcreg_data_block_read_header(
 	}
 #endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
-/* TODO check if unused_size + used_size == size */
+	/* TODO check if unused_size + used_size == size
+	 */
 	return( 1 );
 }
 
@@ -515,7 +516,7 @@ int libcreg_data_block_read_entries(
 				 LIBCERROR_RUNTIME_ERROR_APPEND_FAILED,
 				 "%s: unable to append key name entry: %d.",
 				 function,
-				 key_name_entry );
+				 entry_index );
 
 				goto on_error;
 			}

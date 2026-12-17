@@ -46,28 +46,36 @@
 /* Complete synthetic CREG file image (347 bytes)
  */
 uint8_t creg_test_key_item_file_data[ 347 ] = {
-	/* 0x00: CREG file header */
+	/* 0x00: CREG file header
+	 */
 	0x43, 0x52, 0x45, 0x47, 0x01, 0x00, 0x01, 0x00, 0xb0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x20: RGKN header */
+	/* 0x20: RGKN header
+	 */
 	0x52, 0x47, 0x4b, 0x4e, 0xb0, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x40: Root (area 0x20) */
+	/* 0x40: Root (area 0x20)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
 	0x3c, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-	/* 0x5c: Software (area 0x3c) */
+	/* 0x5c: Software (area 0x3c)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
 	0x74, 0x00, 0x00, 0x00, 0x58, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x78: System (area 0x58) */
+	/* 0x78: System (area 0x58)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
 	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x01, 0x00, 0x00, 0x00,
-	/* 0x94: Child (area 0x74) */
+	/* 0x94: Child (area 0x74)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x3c, 0x00, 0x00, 0x00,
 	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x02, 0x00, 0x00, 0x00,
-	/* 0xb0: RGDB header (size=171=0xab) */
+	/* 0xb0: RGDB header (size=171=0xab)
+	 */
 	0x52, 0x47, 0x44, 0x42, 0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0xab, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* Key name entry 0: "Software", 2 values (default "Def\0", "StrVal" -> "Hello\0") */
+	/* Key name entry 0: "Software", 2 values (default "Def\0", "StrVal" -> "Hello\0")
+	 */
 	0x44, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x44, 0x00, 0x00, 0x00, 0x08, 0x00, 0x02, 0x00,
 	0x00, 0x00, 0x00, 0x00,
 	0x53, 0x6f, 0x66, 0x74, 0x77, 0x61, 0x72, 0x65,
@@ -75,13 +83,16 @@ uint8_t creg_test_key_item_file_data[ 347 ] = {
 	0x44, 0x65, 0x66, 0x00,
 	0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x06, 0x00, 0x06, 0x00,
 	0x53, 0x74, 0x72, 0x56, 0x61, 0x6c, 0x48, 0x65, 0x6c, 0x6c, 0x6f, 0x00,
-	/* Key name entry 1: "System", 0 values */
+	/* Key name entry 1: "System", 0 values
+	 */
 	0x1a, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x53, 0x79, 0x73, 0x74, 0x65, 0x6d,
-	/* Key name entry 2: "Child", 0 values */
+	/* Key name entry 2: "Child", 0 values
+	 */
 	0x19, 0x00, 0x00, 0x00, 0x02, 0x00, 0x00, 0x00, 0x19, 0x00, 0x00, 0x00, 0x05, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x43, 0x68, 0x69, 0x6c, 0x64,
-	/* Key name entry 3: unused (index=0xffff) */
+	/* Key name entry 3: unused (index=0xffff)
+	 */
 	0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00 };
 
@@ -93,26 +104,173 @@ uint8_t creg_test_key_item_file_data[ 347 ] = {
 int creg_test_key_item_initialize_and_free(
      void )
 {
-	libcerror_error_t *error     = NULL;
-	libcreg_key_item_t *key_item = NULL;
+	libcerror_error_t *error        = NULL;
+	libcreg_key_item_t *key_item    = NULL;
+	int result                      = 0;
 
-	/* Regular case */
-	CREG_TEST_ASSERT_EQUAL_INT( "init", libcreg_key_item_initialize( &key_item, &error ), 1 );
-	CREG_TEST_ASSERT_IS_NOT_NULL( "key_item", key_item );
-	CREG_TEST_ASSERT_EQUAL_INT( "free", libcreg_key_item_free( &key_item, &error ), 1 );
-	CREG_TEST_ASSERT_IS_NULL( "key_item", key_item );
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int number_of_malloc_fail_tests = 4;
+	int number_of_memset_fail_tests = 1;
+	int test_number                 = 0;
+#endif
 
-	/* Error cases */
-	CREG_TEST_ASSERT_EQUAL_INT( "init(NULL)", libcreg_key_item_initialize( NULL, &error ), -1 );
-	libcerror_error_free( &error );
+	/* Regular case
+	 */
+	result = libcreg_key_item_initialize(
+	          &key_item,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "key_item",
+	 key_item );
+
+	result = libcreg_key_item_free(
+	          &key_item,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	CREG_TEST_ASSERT_IS_NULL(
+	 "key_item",
+	 key_item );
+
+	/* Error cases
+	 */
+	result = libcreg_key_item_initialize(
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
 
 	key_item = (libcreg_key_item_t *) 0x12345678UL;
-	CREG_TEST_ASSERT_EQUAL_INT( "init(already)", libcreg_key_item_initialize( &key_item, &error ), -1 );
-	key_item = NULL;
-	libcerror_error_free( &error );
 
-	CREG_TEST_ASSERT_EQUAL_INT( "free(NULL)", libcreg_key_item_free( NULL, &error ), -1 );
-	libcerror_error_free( &error );
+	result = libcreg_key_item_initialize(
+	          &key_item,
+	          &error );
+
+	key_item = NULL;
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libcreg_key_item_free(
+	          NULL,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_key_item_initialize with malloc failing
+		 */
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_key_item_initialize(
+		          &key_item,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+
+			if( key_item != NULL )
+			{
+				libcreg_key_item_free(
+				 &key_item,
+				 NULL );
+			}
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NULL(
+			 "key_item",
+			 key_item );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+	for( test_number = 0;
+	     test_number < number_of_memset_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_key_item_initialize with memset failing
+		 */
+		creg_test_memset_attempts_before_fail = test_number;
+
+		result = libcreg_key_item_initialize(
+		          &key_item,
+		          &error );
+
+		if( creg_test_memset_attempts_before_fail != -1 )
+		{
+			creg_test_memset_attempts_before_fail = -1;
+
+			if( key_item != NULL )
+			{
+				libcreg_key_item_free(
+				 &key_item,
+				 NULL );
+			}
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NULL(
+			 "key_item",
+			 key_item );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	return( 1 );
 
@@ -140,6 +298,7 @@ int creg_test_key_item_read_and_getters(
 	uint16_t utf16_strval[ 6 ]                    = { 'S', 't', 'r', 'V', 'a', 'l' };
 	uint16_t utf16_software[ 8 ]                  = { 'S', 'o', 'f', 't', 'w', 'a', 'r', 'e' };
 	uint16_t utf16_missing[ 4 ]                   = { 'N', 'o', 'p', 'e' };
+	uint8_t bad_data[ 347 ];
 	uint8_t name_buf[ 32 ];
 	uint16_t utf16_buf[ 32 ];
 
@@ -156,7 +315,12 @@ int creg_test_key_item_read_and_getters(
 	size_t size                                   = 0;
 	int count                                     = 0;
 
-	/* Set up io_handle, file_io_handle, key_navigation */
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number                               = 0;
+#endif
+
+	/* Set up io_handle, file_io_handle, key_navigation
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "io_init", libcreg_io_handle_initialize( &io_handle, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, creg_test_key_item_file_data, 347, &error ), 1 );
@@ -164,7 +328,12 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
 
-	/* Read root (no key_name_entry), Software (2 values, 1 subkey), System (0 values, 0 subkeys) */
+	/* Read root (no key_name_entry), Software (2 values, 1 subkey), System (0 values, 0 subkeys)
+	 */
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT( "init root", libcreg_key_item_initialize( &root_item, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "read root", libcreg_key_item_read( root_item, file_io_handle, key_navigation, 0x20, &error ), 1 );
 
@@ -173,8 +342,13 @@ int creg_test_key_item_read_and_getters(
 
 	CREG_TEST_ASSERT_EQUAL_INT( "init sys", libcreg_key_item_initialize( &sys_item, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "read sys", libcreg_key_item_read( sys_item, file_io_handle, key_navigation, 0x58, &error ), 1 );
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 
-	/* Test read error cases */
+	/* Test read error cases
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "read(NULL)", libcreg_key_item_read( NULL, file_io_handle, key_navigation, 0x20, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "read(already set)", libcreg_key_item_read( soft_item, file_io_handle, key_navigation, 0x3c, &error ), -1 );
@@ -188,7 +362,8 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "read(bad offset)", libcreg_key_item_read( root_item, file_io_handle, key_navigation, 0x9999, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* Test is_corrupted */
+	/* Test is_corrupted
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(0)", libcreg_key_item_is_corrupted( soft_item, &error ), 0 );
 	soft_item->item_flags |= LIBCREG_ITEM_FLAG_IS_CORRUPTED;
 	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(1)", libcreg_key_item_is_corrupted( soft_item, &error ), 1 );
@@ -196,7 +371,8 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "is_corrupted(NULL)", libcreg_key_item_is_corrupted( NULL, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* Test name getters on root (key_name_entry == NULL) and soft (key_name_entry != NULL) */
+	/* Test name getters on root (key_name_entry == NULL) and soft (key_name_entry != NULL)
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "root name_sz", libcreg_key_item_get_name_size( root_item, &size, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_SIZE( "size", size, (size_t) 0 );
 	CREG_TEST_ASSERT_EQUAL_INT( "root name_sz(NULL out)", libcreg_key_item_get_name_size( root_item, NULL, &error ), -1 );
@@ -252,7 +428,8 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "soft utf16(small)", libcreg_key_item_get_utf16_name( soft_item, utf16_buf, 2, LIBCREG_CODEPAGE_WINDOWS_1252, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* Test value getters */
+	/* Test value getters
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "root num_vals", libcreg_key_item_get_number_of_value_entries( root_item, &count, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "root num_vals(NULL out)", libcreg_key_item_get_number_of_value_entries( root_item, NULL, &error ), -1 );
 	libcerror_error_free( &error );
@@ -267,7 +444,8 @@ int creg_test_key_item_read_and_getters(
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "val_idx(0)", libcreg_key_item_get_value_entry_by_index( soft_item, 0, &value_entry, &error ), 1 );
 
-	/* Value by UTF-8 name: found (default & named), 0 values key, not found, errors */
+	/* Value by UTF-8 name: found (default & named), 0 values key, not found, errors
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(sys 0 vals)", libcreg_key_item_get_value_by_utf8_name( sys_item, (uint8_t *) "a", 1, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(default)", libcreg_key_item_get_value_by_utf8_name( soft_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(StrVal)", libcreg_key_item_get_value_by_utf8_name( soft_item, (uint8_t *) "StrVal", 6, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 1 );
@@ -287,7 +465,8 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf8(bad cp)", libcreg_key_item_get_value_by_utf8_name( soft_item, (uint8_t *) "StrVal", 6, -1, &value_entry, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* Value by UTF-16 name */
+	/* Value by UTF-16 name
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(sys 0 vals)", libcreg_key_item_get_value_by_utf16_name( sys_item, utf16_strval, 6, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(default)", libcreg_key_item_get_value_by_utf16_name( soft_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 1 );
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(StrVal)", libcreg_key_item_get_value_by_utf16_name( soft_item, utf16_strval, 6, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 1 );
@@ -307,7 +486,8 @@ int creg_test_key_item_read_and_getters(
 	CREG_TEST_ASSERT_EQUAL_INT( "val_utf16(bad cp)", libcreg_key_item_get_value_by_utf16_name( soft_item, utf16_strval, 6, -1, &value_entry, &error ), -1 );
 	libcerror_error_free( &error );
 
-	/* Sub key descriptor getters */
+	/* Sub key descriptor getters
+	 */
 	CREG_TEST_ASSERT_EQUAL_INT( "num_sub(NULL)", libcreg_key_item_get_number_of_sub_key_descriptors( NULL, &count, &error ), -1 );
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "num_sub(NULL out)", libcreg_key_item_get_number_of_sub_key_descriptors( root_item, NULL, &error ), -1 );
@@ -329,7 +509,113 @@ int creg_test_key_item_read_and_getters(
 	libcerror_error_free( &error );
 	CREG_TEST_ASSERT_EQUAL_INT( "sub_utf16(Software)", libcreg_key_item_get_sub_key_descriptor_by_utf16_name( root_item, file_io_handle, key_navigation, utf16_software, 8, LIBCREG_CODEPAGE_WINDOWS_1252, &sub_key_descriptor, &error ), 1 );
 
-	/* Clean up first set */
+	/* Test sub_key_descriptor read failures with NULL key_navigation and malloc failure
+	 */
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "sub_utf8(NULL nav)",
+	 libcreg_key_item_get_sub_key_descriptor_by_utf8_name(
+	  root_item,
+	  file_io_handle,
+	  NULL,
+	  (uint8_t *) "Software",
+	  8,
+	  LIBCREG_CODEPAGE_WINDOWS_1252,
+	  &sub_key_descriptor,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "sub_utf16(NULL nav)",
+	 libcreg_key_item_get_sub_key_descriptor_by_utf16_name(
+	  root_item,
+	  file_io_handle,
+	  NULL,
+	  utf16_software,
+	  8,
+	  LIBCREG_CODEPAGE_WINDOWS_1252,
+	  &sub_key_descriptor,
+	  &error ),
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_item_get_sub_key_descriptor_by_utf8_name(
+	     root_item,
+	     file_io_handle,
+	     key_navigation,
+	     (uint8_t *) "Software",
+	     8,
+	     LIBCREG_CODEPAGE_WINDOWS_1252,
+	     &sub_key_descriptor,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+
+	creg_test_malloc_attempts_before_fail = 0;
+
+	if( libcreg_key_item_get_sub_key_descriptor_by_utf16_name(
+	     root_item,
+	     file_io_handle,
+	     key_navigation,
+	     utf16_software,
+	     8,
+	     LIBCREG_CODEPAGE_WINDOWS_1252,
+	     &sub_key_descriptor,
+	     &error ) == -1 )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	creg_test_malloc_attempts_before_fail = -1;
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
+	/* Clean up first set
+	 */
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 10;
+	     test_number++ )
+	{
+		/* Test libcreg_key_item_read with malloc failing
+		 */
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "init bad",
+		 libcreg_key_item_initialize(
+		  &bad_item,
+		  &error ),
+		 1 );
+
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		if( libcreg_key_item_read(
+		     bad_item,
+		     file_io_handle,
+		     key_navigation,
+		     0x20,
+		     &error ) == -1 )
+		{
+			libcerror_error_free(
+			 &error );
+		}
+		creg_test_malloc_attempts_before_fail = -1;
+
+		libcreg_key_item_free(
+		 &bad_item,
+		 NULL );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	libcreg_key_item_free( &sys_item, NULL );
 	libcreg_key_item_free( &soft_item, NULL );
 	libcreg_key_item_free( &root_item, NULL );
@@ -339,8 +625,15 @@ int creg_test_key_item_read_and_getters(
 	/* Test cyclic sibling next_key_offset detection in libcreg_key_item_read
 	 * Software (0x3c) has next_key_offset = 0x58, System (0x58) -> point back to 0x3c!
 	 */
-	memory_copy( cyclic_data, creg_test_key_item_file_data, 347 );
-	/* At file offset 0x78 (System KHE), next_key_offset is at offset +20 = 0x8c */
+	if( memory_copy(
+	     cyclic_data,
+	     creg_test_key_item_file_data,
+	     347 ) == NULL )
+	{
+		goto on_error;
+	}
+	/* At file offset 0x78 (System KHE), next_key_offset is at offset +20 = 0x8c
+	 */
 	cyclic_data[ 0x8c ] = 0x3c;
 	cyclic_data[ 0x8d ] = 0x00;
 	cyclic_data[ 0x8e ] = 0x00;
@@ -362,77 +655,100 @@ int creg_test_key_item_read_and_getters(
 	/* Test invalid data_block_number, missing key_name_entry_number, invalid sub_key_offset,
 	 * and searching for default value (NULL) when key has only named values
 	 */
+	/* Out-of-bounds data_block_number = 5 on Software KHE (at 0x5c, +26 = 0x76)
+	 */
+	if( memory_copy(
+	     bad_data,
+	     creg_test_key_item_file_data,
+	     347 ) == NULL )
 	{
-		uint8_t bad_data[ 347 ];
-
-		/* Out-of-bounds data_block_number = 5 on Software KHE (at 0x5c, +26 = 0x76) */
-		memory_copy( bad_data, creg_test_key_item_file_data, 347 );
-		bad_data[ 0x76 ] = 0x05;
-		bad_data[ 0x77 ] = 0x00;
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
-		libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "read bad db", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), -1 );
-		libcerror_error_free( &error );
-		libcreg_key_item_free( &bad_item, NULL );
-		creg_test_close_file_io_handle( &file_io_handle, NULL );
-		libcreg_key_navigation_free( &key_navigation, NULL );
-
-		/* Missing key_name_entry_number = 99 on Software KHE (at 0x5c, +24 = 0x74) */
-		memory_copy( bad_data, creg_test_key_item_file_data, 347 );
-		bad_data[ 0x74 ] = 0x63;
-		bad_data[ 0x75 ] = 0x00;
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
-		libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "read bad kne", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), -1 );
-		libcerror_error_free( &error );
-		libcreg_key_item_free( &bad_item, NULL );
-		creg_test_close_file_io_handle( &file_io_handle, NULL );
-		libcreg_key_navigation_free( &key_navigation, NULL );
-
-		/* Out-of-bounds sub_key_offset = 0x1000 on root KHE (at 0x40, +16 = 0x50) */
-		memory_copy( bad_data, creg_test_key_item_file_data, 347 );
-		bad_data[ 0x50 ] = 0x00;
-		bad_data[ 0x51 ] = 0x10;
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
-		libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "read bad sub", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x20, &error ), -1 );
-		libcerror_error_free( &error );
-		libcreg_key_item_free( &bad_item, NULL );
-		creg_test_close_file_io_handle( &file_io_handle, NULL );
-		libcreg_key_navigation_free( &key_navigation, NULL );
-
-		/* Software KNE with named first value (give default value a 1-byte name 'D', 3-byte data "ef\0")
-		 * Software KNE starts at 0xd0: header(20) + "Software"(8) = 0xec; value 0 has name_size=0, data_size=4
-		 * Set name_size=1, data_size=3 so both values are named and default lookup returns 0!
-		 */
-		memory_copy( bad_data, creg_test_key_item_file_data, 347 );
-		bad_data[ 0xec + 8 ] = 0x01;
-		bad_data[ 0xec + 10 ] = 0x03;
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
-		libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "read named", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), 1 );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf8 default miss", libcreg_key_item_get_value_by_utf8_name( bad_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
-		CREG_TEST_ASSERT_EQUAL_INT( "utf16 default miss", libcreg_key_item_get_value_by_utf16_name( bad_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
-		libcreg_key_item_free( &bad_item, NULL );
-		creg_test_close_file_io_handle( &file_io_handle, NULL );
-		libcreg_key_navigation_free( &key_navigation, NULL );
+		goto on_error;
 	}
+	bad_data[ 0x76 ] = 0x05;
+	bad_data[ 0x77 ] = 0x00;
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
+	libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "read bad db", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), -1 );
+	libcerror_error_free( &error );
+	libcreg_key_item_free( &bad_item, NULL );
+	creg_test_close_file_io_handle( &file_io_handle, NULL );
+	libcreg_key_navigation_free( &key_navigation, NULL );
+
+	/* Missing key_name_entry_number = 99 on Software KHE (at 0x5c, +24 = 0x74)
+	 */
+	if( memory_copy(
+	     bad_data,
+	     creg_test_key_item_file_data,
+	     347 ) == NULL )
+	{
+		goto on_error;
+	}
+	bad_data[ 0x74 ] = 0x63;
+	bad_data[ 0x75 ] = 0x00;
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
+	libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "read bad kne", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), -1 );
+	libcerror_error_free( &error );
+	libcreg_key_item_free( &bad_item, NULL );
+	creg_test_close_file_io_handle( &file_io_handle, NULL );
+	libcreg_key_navigation_free( &key_navigation, NULL );
+
+	/* Out-of-bounds sub_key_offset = 0x1000 on root KHE (at 0x40, +16 = 0x50)
+	 */
+	if( memory_copy(
+	     bad_data,
+	     creg_test_key_item_file_data,
+	     347 ) == NULL )
+	{
+		goto on_error;
+	}
+	bad_data[ 0x50 ] = 0x00;
+	bad_data[ 0x51 ] = 0x10;
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
+	libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "read bad sub", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x20, &error ), -1 );
+	libcerror_error_free( &error );
+	libcreg_key_item_free( &bad_item, NULL );
+	creg_test_close_file_io_handle( &file_io_handle, NULL );
+	libcreg_key_navigation_free( &key_navigation, NULL );
+
+	/* Software KNE with named first value (give default value a 1-byte name 'D', 3-byte data "ef\0")
+	 * Software KNE starts at 0xd0: header(20) + "Software"(8) = 0xec; value 0 has name_size=0, data_size=4
+	 * Set name_size=1, data_size=3 so both values are named and default lookup returns 0!
+	 */
+	if( memory_copy(
+	     bad_data,
+	     creg_test_key_item_file_data,
+	     347 ) == NULL )
+	{
+		goto on_error;
+	}
+	bad_data[ 0xec + 8 ] = 0x01;
+	bad_data[ 0xec + 10 ] = 0x03;
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_init", libcreg_key_navigation_initialize( &key_navigation, io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "bfio_open", creg_test_open_file_io_handle( &file_io_handle, bad_data, 347, &error ), 1 );
+	libbfio_handle_seek_offset( file_io_handle, 0x20, SEEK_SET, &error );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_read", libcreg_key_navigation_read_file_io_handle( key_navigation, file_io_handle, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "nav_blocks", libcreg_key_navigation_read_data_blocks( key_navigation, file_io_handle, 0xb0, 347, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "init bad", libcreg_key_item_initialize( &bad_item, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "read named", libcreg_key_item_read( bad_item, file_io_handle, key_navigation, 0x3c, &error ), 1 );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf8 default miss", libcreg_key_item_get_value_by_utf8_name( bad_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
+	CREG_TEST_ASSERT_EQUAL_INT( "utf16 default miss", libcreg_key_item_get_value_by_utf16_name( bad_item, NULL, 0, LIBCREG_CODEPAGE_WINDOWS_1252, &value_entry, &error ), 0 );
+	libcreg_key_item_free( &bad_item, NULL );
+	creg_test_close_file_io_handle( &file_io_handle, NULL );
+	libcreg_key_navigation_free( &key_navigation, NULL );
 	libcreg_io_handle_free( &io_handle, NULL );
 
 	return( 1 );
@@ -509,5 +825,5 @@ int main(
 on_error:
 	return( EXIT_FAILURE );
 
-#endif /* defined( __GNUC__ ) && !defined( LIBCREG_DLL_IMPORT ) */
+#endif
 }

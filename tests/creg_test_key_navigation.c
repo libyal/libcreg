@@ -51,24 +51,30 @@
  * 0xb4..0xeb (56): RGDB data block 1 (32 header + 24? no 26 entry "System" -> 58 bytes -> total 238)
  */
 uint8_t creg_test_key_navigation_file_data[ 238 ] = {
-	/* 0x00: CREG file header */
+	/* 0x00: CREG file header
+	 */
 	0x43, 0x52, 0x45, 0x47, 0x01, 0x00, 0x01, 0x00, 0x78, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x02, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x20: RGKN header (size=120=0x78, key_hierarchy_entries_data_offset=0x20) */
+	/* 0x20: RGKN header (size=120=0x78, key_hierarchy_entries_data_offset=0x20)
+	 */
 	0x52, 0x47, 0x4b, 0x4e, 0x78, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-	/* 0x40: KHE 0 (root, area offset 0x20) */
+	/* 0x40: KHE 0 (root, area offset 0x20)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
 	0x3c, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
-	/* 0x5c: KHE 1 (subkey, area offset 0x3c) */
+	/* 0x5c: KHE 1 (subkey, area offset 0x3c)
+	 */
 	0x00, 0x00, 0x00, 0x00, 0x11, 0x22, 0x33, 0x44, 0x00, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00,
 	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
-	/* 0x78: RGDB data block 0 (size=60=0x3c) */
+	/* 0x78: RGDB data block 0 (size=60=0x3c)
+	 */
 	0x52, 0x47, 0x44, 0x42, 0x3c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x3c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x1c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00,
 	0x00, 0x00, 0x00, 0x00, 0x53, 0x6f, 0x66, 0x74, 0x77, 0x61, 0x72, 0x65,
-	/* 0xb4: RGDB data block 1 (size=58=0x3a) */
+	/* 0xb4: RGDB data block 1 (size=58=0x3a)
+	 */
 	0x52, 0x47, 0x44, 0x42, 0x3a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00,
 	0x3a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
 	0x1a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1a, 0x00, 0x00, 0x00, 0x06, 0x00, 0x00, 0x00,
@@ -357,6 +363,10 @@ int creg_test_key_navigation_read_file_io_handle(
 	libcreg_key_navigation_t *key_navigation = NULL;
 	int result                               = 0;
 
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number                          = 0;
+#endif
+
 	/* Initialize test
 	 */
 	result = libcreg_io_handle_initialize(
@@ -397,11 +407,19 @@ int creg_test_key_navigation_read_file_io_handle(
 	 SEEK_SET,
 	 &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	result = libcreg_key_navigation_read_file_io_handle(
 	          key_navigation,
 	          file_io_handle,
 	          &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
@@ -443,6 +461,86 @@ int creg_test_key_navigation_read_file_io_handle(
 	 "result",
 	 result,
 	 1 );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 8;
+	     test_number++ )
+	{
+		/* Test libcreg_key_navigation_read_file_io_handle with malloc failing
+		 */
+		result = libcreg_key_navigation_initialize(
+		          &key_navigation,
+		          io_handle,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		result = creg_test_open_file_io_handle(
+		          &file_io_handle,
+		          creg_test_key_navigation_file_data,
+		          238,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		libbfio_handle_seek_offset(
+		 file_io_handle,
+		 0x20,
+		 SEEK_SET,
+		 &error );
+
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_key_navigation_read_file_io_handle(
+		          key_navigation,
+		          file_io_handle,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+		result = creg_test_close_file_io_handle(
+		          &file_io_handle,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 0 );
+
+		result = libcreg_key_navigation_free(
+		          &key_navigation,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	/* Test non-RGKN signature (returns 0)
 	 */
@@ -610,6 +708,10 @@ int creg_test_key_navigation_read_data_blocks(
 	libcreg_key_navigation_t *key_navigation = NULL;
 	int result                               = 0;
 
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number                          = 0;
+#endif
+
 	/* Initialize test
 	 */
 	result = libcreg_io_handle_initialize(
@@ -644,6 +746,10 @@ int creg_test_key_navigation_read_data_blocks(
 	 result,
 	 1 );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	result = libcreg_key_navigation_read_data_blocks(
 	          key_navigation,
 	          file_io_handle,
@@ -651,6 +757,10 @@ int creg_test_key_navigation_read_data_blocks(
 	          238,
 	          &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
@@ -685,6 +795,62 @@ int creg_test_key_navigation_read_data_blocks(
 	 "result",
 	 result,
 	 1 );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < 10;
+	     test_number++ )
+	{
+		/* Test libcreg_key_navigation_read_data_blocks with malloc failing
+		 */
+		result = libcreg_key_navigation_initialize(
+		          &key_navigation,
+		          io_handle,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+
+		creg_test_malloc_attempts_before_fail = test_number;
+
+		result = libcreg_key_navigation_read_data_blocks(
+		          key_navigation,
+		          file_io_handle,
+		          0x78,
+		          238,
+		          &error );
+
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
+
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
+		result = libcreg_key_navigation_free(
+		          &key_navigation,
+		          &error );
+
+		CREG_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 
 	/* Test error cases: NULL key_navigation, missing io_handle, file_offset < 0
 	 */
@@ -1443,16 +1609,28 @@ int main(
 	 SEEK_SET,
 	 &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	result = libcreg_key_navigation_read_file_io_handle(
 	          key_navigation,
 	          file_io_handle,
 	          &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 1 );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	result = libcreg_key_navigation_read_data_blocks(
 	          key_navigation,
 	          file_io_handle,
@@ -1460,6 +1638,10 @@ int main(
 	          238,
 	          &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,

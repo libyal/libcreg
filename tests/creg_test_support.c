@@ -216,6 +216,10 @@ int creg_test_check_file_signature(
 	libcerror_error_t *error = NULL;
 	int result               = 0;
 
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number          = 0;
+#endif
+
 	if( source != NULL )
 	{
 		/* Initialize test
@@ -337,21 +341,29 @@ int creg_test_check_file_signature(
 	libcerror_error_free(
 	 &error );
 
-	if( source != NULL )
-	{
 #if defined( HAVE_CREG_TEST_MEMORY )
 
-		/* Test libcreg_check_file_signature with malloc failing in libbfio_file_initialize
+	for( test_number = 0;
+	     test_number < 4;
+	     test_number++ )
+	{
+		/* Test libcreg_check_file_signature with malloc failing
 		 */
-		creg_test_malloc_attempts_before_fail = 0;
+		creg_test_malloc_attempts_before_fail = test_number;
 
 		result = libcreg_check_file_signature(
-		          narrow_source,
+		          ( source != NULL ) ? narrow_source : "creg_test_non_existent_file.tmp",
 		          &error );
 
 		if( creg_test_malloc_attempts_before_fail != -1 )
 		{
 			creg_test_malloc_attempts_before_fail = -1;
+
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
 		}
 		else
 		{
@@ -367,8 +379,9 @@ int creg_test_check_file_signature(
 			libcerror_error_free(
 			 &error );
 		}
-#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	return( 1 );
 
 on_error:
@@ -398,6 +411,10 @@ int creg_test_check_file_signature_wide(
 	FILE *temp_file          = NULL;
 	libcerror_error_t *error = NULL;
 	int result               = 0;
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int test_number          = 0;
+#endif
 
 	if( source != NULL )
 	{
@@ -518,21 +535,29 @@ int creg_test_check_file_signature_wide(
 	libcerror_error_free(
 	 &error );
 
-	if( source != NULL )
-	{
 #if defined( HAVE_CREG_TEST_MEMORY )
 
-		/* Test libcreg_check_file_signature_wide with malloc failing in libbfio_file_initialize
+	for( test_number = 0;
+	     test_number < 4;
+	     test_number++ )
+	{
+		/* Test libcreg_check_file_signature_wide with malloc failing
 		 */
-		creg_test_malloc_attempts_before_fail = 0;
+		creg_test_malloc_attempts_before_fail = test_number;
 
 		result = libcreg_check_file_signature_wide(
-		          wide_source,
+		          ( source != NULL ) ? wide_source : L"creg_test_non_existent_wfile.tmp",
 		          &error );
 
 		if( creg_test_malloc_attempts_before_fail != -1 )
 		{
 			creg_test_malloc_attempts_before_fail = -1;
+
+			if( error != NULL )
+			{
+				libcerror_error_free(
+				 &error );
+			}
 		}
 		else
 		{
@@ -548,8 +573,9 @@ int creg_test_check_file_signature_wide(
 			libcerror_error_free(
 			 &error );
 		}
-#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
 	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	return( 1 );
 
 on_error:

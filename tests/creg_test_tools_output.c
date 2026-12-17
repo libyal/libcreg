@@ -91,11 +91,14 @@ int main(
 	 "cregtools_output_initialize",
 	 creg_test_tools_output_initialize )
 
-	/* TODO add tests for cregtools_output_copyright_fprint */
+	/* TODO add tests for cregtools_output_copyright_fprint
+	 */
 
-	/* TODO add tests for cregtools_output_version_fprint */
+	/* TODO add tests for cregtools_output_version_fprint
+	 */
 
-	/* TODO add tests for cregtools_output_version_detailed_fprint */
+	/* TODO add tests for cregtools_output_version_detailed_fprint
+	 */
 
 	return( EXIT_SUCCESS );
 

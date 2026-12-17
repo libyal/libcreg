@@ -36,7 +36,8 @@
 
 PyMethodDef pycreg_value_object_methods[] = {
 
-	/* Functions to access the value values */
+	/* Functions to access the value values
+	 */
 
 	{ "is_corrupted",
 	  (PyCFunction) pycreg_value_is_corrupted,
@@ -578,10 +579,10 @@ PyObject *pycreg_value_get_name(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libcreg_value_get_utf8_name(
-		  pycreg_value->value,
-		  name,
-		  name_size,
-		  &error );
+	          pycreg_value->value,
+	          name,
+	          name_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -603,9 +604,9 @@ PyObject *pycreg_value_get_name(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) name,
-			 (Py_ssize_t) name_size - 1,
-			 NULL );
+	                 (char *) name,
+	                 (Py_ssize_t) name_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 name );
@@ -795,10 +796,10 @@ PyObject *pycreg_value_get_data(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libcreg_value_get_value_data(
-		  pycreg_value->value,
-		  value_data,
-		  value_data_size,
-		  &error );
+	          pycreg_value->value,
+	          value_data,
+	          value_data_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -817,12 +818,12 @@ PyObject *pycreg_value_get_data(
 	}
 #if PY_MAJOR_VERSION >= 3
 	string_object = PyBytes_FromStringAndSize(
-			 (char *) value_data,
-			 (Py_ssize_t) value_data_size );
+	                 (char *) value_data,
+	                 (Py_ssize_t) value_data_size );
 #else
 	string_object = PyString_FromStringAndSize(
-			 (char *) value_data,
-			 (Py_ssize_t) value_data_size );
+	                 (char *) value_data,
+	                 (Py_ssize_t) value_data_size );
 #endif
 	PyMem_Free(
 	 value_data );
@@ -894,9 +895,9 @@ PyObject *pycreg_value_get_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libcreg_value_get_value_32bit(
-				  pycreg_value->value,
-				  &value_32bit,
-				  &error );
+			          pycreg_value->value,
+			          &value_32bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -910,9 +911,9 @@ PyObject *pycreg_value_get_data_as_integer(
 			Py_BEGIN_ALLOW_THREADS
 
 			result = libcreg_value_get_value_64bit(
-				  pycreg_value->value,
-				  &value_64bit,
-				  &error );
+			          pycreg_value->value,
+			          &value_64bit,
+			          &error );
 
 			Py_END_ALLOW_THREADS
 
@@ -1053,10 +1054,10 @@ PyObject *pycreg_value_get_data_as_string(
 	Py_BEGIN_ALLOW_THREADS
 
 	result = libcreg_value_get_value_utf8_string(
-		  pycreg_value->value,
-		  value_string,
-		  value_string_size,
-		  &error );
+	          pycreg_value->value,
+	          value_string,
+	          value_string_size,
+	          &error );
 
 	Py_END_ALLOW_THREADS
 
@@ -1078,9 +1079,9 @@ PyObject *pycreg_value_get_data_as_string(
 	 * of the string
 	 */
 	string_object = PyUnicode_DecodeUTF8(
-			 (char *) value_string,
-			 (Py_ssize_t) value_string_size - 1,
-			 NULL );
+	                 (char *) value_string,
+	                 (Py_ssize_t) value_string_size - 1,
+	                 NULL );
 
 	PyMem_Free(
 	 value_string );

@@ -85,7 +85,7 @@ int creg_test_data_block_initialize(
 	int result                       = 0;
 
 #if defined( HAVE_CREG_TEST_MEMORY )
-	int number_of_malloc_fail_tests  = 1;
+	int number_of_malloc_fail_tests  = 2;
 	int number_of_memset_fail_tests  = 1;
 	int test_number                  = 0;
 #endif
@@ -494,10 +494,23 @@ on_error:
 int creg_test_data_block_read_entries(
      void )
 {
+	uint8_t unused_entry_block[ 52 ] = {
+		'R', 'G', 'D', 'B', 0x34, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		/* Unused KNE: size=20, index=0xffff
+		 */
+		0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00 };
+
 	libbfio_handle_t *file_io_handle = NULL;
 	libcerror_error_t *error         = NULL;
 	libcreg_data_block_t *data_block = NULL;
 	int result                       = 0;
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+	int number_of_malloc_fail_tests  = 10;
+	int test_number                  = 0;
+#endif
 
 	/* Initialize test
 	 */
@@ -553,6 +566,10 @@ int creg_test_data_block_read_entries(
 
 	/* Read valid header and entries
 	 */
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
 	result = libcreg_data_block_read_header(
 	          data_block,
 	          file_io_handle,
@@ -570,6 +587,10 @@ int creg_test_data_block_read_entries(
 	          LIBCREG_CODEPAGE_WINDOWS_1252,
 	          &error );
 
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
 	CREG_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
@@ -615,14 +636,82 @@ int creg_test_data_block_read_entries(
 
 	/* Test data block containing an unused 0xffff key name entry (stops loop cleanly)
 	 */
-	{
-		uint8_t unused_entry_block[ 52 ] = {
-			'R', 'G', 'D', 'B', 0x34, 0x00, 0x00, 0x00, 0x20, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			/* Unused KNE: size=20, index=0xffff */
-			0x14, 0x00, 0x00, 0x00, 0xff, 0xff, 0x00, 0x00, 0x14, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-			0x00, 0x00, 0x00, 0x00 };
+	result = libcreg_data_block_initialize(
+	          &data_block,
+	          &error );
 
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = creg_test_open_file_io_handle(
+	          &file_io_handle,
+	          unused_entry_block,
+	          52,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libcreg_data_block_read_header(
+	          data_block,
+	          file_io_handle,
+	          0,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 1 );
+#endif
+	result = libcreg_data_block_read_entries(
+	          data_block,
+	          file_io_handle,
+	          LIBCREG_CODEPAGE_WINDOWS_1252,
+	          &error );
+
+#if defined( HAVE_DEBUG_OUTPUT )
+	libcreg_notify_set_verbose(
+	 0 );
+#endif
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = creg_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libcreg_data_block_free(
+	          &data_block,
+	          &error );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+#if defined( HAVE_CREG_TEST_MEMORY )
+
+	for( test_number = 0;
+	     test_number < number_of_malloc_fail_tests;
+	     test_number++ )
+	{
+		/* Test libcreg_data_block_read_entries with malloc failing
+		 */
 		result = libcreg_data_block_initialize(
 		          &data_block,
 		          &error );
@@ -634,8 +723,8 @@ int creg_test_data_block_read_entries(
 
 		result = creg_test_open_file_io_handle(
 		          &file_io_handle,
-		          unused_entry_block,
-		          52,
+		          creg_test_data_block_data1,
+		          106,
 		          &error );
 
 		CREG_TEST_ASSERT_EQUAL_INT(
@@ -654,17 +743,32 @@ int creg_test_data_block_read_entries(
 		 result,
 		 1 );
 
+		creg_test_malloc_attempts_before_fail = test_number;
+
 		result = libcreg_data_block_read_entries(
 		          data_block,
 		          file_io_handle,
 		          LIBCREG_CODEPAGE_WINDOWS_1252,
 		          &error );
 
-		CREG_TEST_ASSERT_EQUAL_INT(
-		 "result",
-		 result,
-		 1 );
+		if( creg_test_malloc_attempts_before_fail != -1 )
+		{
+			creg_test_malloc_attempts_before_fail = -1;
+		}
+		else
+		{
+			CREG_TEST_ASSERT_EQUAL_INT(
+			 "result",
+			 result,
+			 -1 );
 
+			CREG_TEST_ASSERT_IS_NOT_NULL(
+			 "error",
+			 error );
+
+			libcerror_error_free(
+			 &error );
+		}
 		result = creg_test_close_file_io_handle(
 		          &file_io_handle,
 		          &error );
@@ -683,6 +787,8 @@ int creg_test_data_block_read_entries(
 		 result,
 		 1 );
 	}
+#endif /* defined( HAVE_CREG_TEST_MEMORY ) */
+
 	/* Test truncated data block (read failure)
 	 */
 	result = libcreg_data_block_initialize(

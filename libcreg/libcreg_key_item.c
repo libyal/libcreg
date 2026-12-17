@@ -179,7 +179,8 @@ int libcreg_key_item_free(
 	}
 	if( *key_item != NULL )
 	{
-		/* The key_name_entry reference is freed elsewhere */
+		/* The key_name_entry reference is freed elsewhere
+		 */
 
 		if( libcdata_array_free(
 		     &( ( *key_item )->sub_key_descriptors_array ),
@@ -1194,12 +1195,12 @@ int libcreg_key_item_get_value_by_utf8_name(
 		else
 		{
 			result = libcreg_value_entry_compare_name_with_utf8_string(
-				  safe_value_entry,
-				  name_hash,
-				  utf8_string,
-				  utf8_string_length,
-				  ascii_codepage,
-				  error );
+			          safe_value_entry,
+			          name_hash,
+			          utf8_string,
+			          utf8_string_length,
+			          ascii_codepage,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1379,12 +1380,12 @@ int libcreg_key_item_get_value_by_utf16_name(
 		else
 		{
 			result = libcreg_value_entry_compare_name_with_utf16_string(
-				  safe_value_entry,
-				  name_hash,
-				  utf16_string,
-				  utf16_string_length,
-				  ascii_codepage,
-				  error );
+			          safe_value_entry,
+			          name_hash,
+			          utf16_string,
+			          utf16_string_length,
+			          ascii_codepage,
+			          error );
 
 			if( result == -1 )
 			{
@@ -1392,7 +1393,7 @@ int libcreg_key_item_get_value_by_utf16_name(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 				 LIBCERROR_RUNTIME_ERROR_GENERIC,
-				 "%s: unable to compare value name with UTF-8 string.",
+				 "%s: unable to compare value name with UTF-16 string.",
 				 function );
 
 				return( -1 );
@@ -1474,7 +1475,7 @@ int libcreg_key_item_get_sub_key_descriptor_by_index(
 	}
 	if( libcdata_array_get_entry_by_index(
 	     key_item->sub_key_descriptors_array,
-             sub_key_descriptor_index,
+	     sub_key_descriptor_index,
 	     (intptr_t **) sub_key_descriptor,
 	     error ) != 1 )
 	{
@@ -1604,7 +1605,8 @@ int libcreg_key_item_get_sub_key_descriptor_by_utf8_name(
 
 			goto on_error;
 		}
-/* TODO remove or pass name_hash */
+		/* TODO remove or pass name_hash
+		 */
 		result = libcreg_key_name_entry_compare_name_with_utf8_string(
 		          sub_key_item->key_name_entry,
 		          0,
@@ -1773,7 +1775,8 @@ int libcreg_key_item_get_sub_key_descriptor_by_utf16_name(
 
 			goto on_error;
 		}
-/* TODO remove or pass name_hash */
+		/* TODO remove or pass name_hash
+		 */
 		result = libcreg_key_name_entry_compare_name_with_utf16_string(
 		          sub_key_item->key_name_entry,
 		          0,

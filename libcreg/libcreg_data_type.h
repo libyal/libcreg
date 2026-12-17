@@ -54,7 +54,7 @@ const char *libcreg_data_type_get_identifier(
 const char *libcreg_data_type_get_description(
              uint32_t data_type );
 
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
 
 #if defined( __cplusplus )
 }

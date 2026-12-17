@@ -159,7 +159,7 @@ int LLVMFuzzerTestOneInput(
 	libcreg_check_file_signature_file_io_handle(
 	 file_io_handle,
 	 NULL );
-#endif /* defined( LIBCREG_HAVE_BFIO ) */
+#endif
 	/* Looks up keys using paths derived from the fuzz data.
 	 * The data is not necessarily valid UTF-8 or UTF-16
 	 * which exercises the validation and conversion error
@@ -194,7 +194,7 @@ int LLVMFuzzerTestOneInput(
 
 			libcreg_file_get_key_by_utf16_path(
 			 file,
-			 ( const uint16_t * ) data,
+			 (const uint16_t *) data,
 			 ( query_size / 2 ),
 			 &key,
 			 NULL );
