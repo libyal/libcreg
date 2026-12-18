@@ -132,10 +132,10 @@ void cregtools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBCREG_VERSION_STRING );
 }
 
@@ -153,10 +153,10 @@ void cregtools_output_version_detailed_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libcreg %s",
-         program,
+	 program,
 	 LIBCREG_VERSION_STRING,
 	 LIBCREG_VERSION_STRING );
 
@@ -180,7 +180,7 @@ void cregtools_output_version_detailed_fprint(
 	 ", libfdata %s",
 	 LIBFDATA_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

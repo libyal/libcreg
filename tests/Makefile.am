@@ -49,7 +49,13 @@ check_PROGRAMS = \
 	creg_test_key_tree \
 	creg_test_notify \
 	creg_test_support \
+	creg_test_tools_export_handle \
+	creg_test_tools_getopt \
 	creg_test_tools_info_handle \
+	creg_test_tools_log_handle \
+	creg_test_tools_mount_file_entry \
+	creg_test_tools_mount_file_system \
+	creg_test_tools_mount_handle \
 	creg_test_tools_mount_path_string \
 	creg_test_tools_output \
 	creg_test_tools_signal \
@@ -372,6 +378,30 @@ creg_test_support_LDADD = \
 	../libcreg/libcreg.la \
 	@LIBCERROR_LIBADD@
 
+creg_test_tools_export_handle_SOURCES = \
+	../cregtools/export_handle.c ../cregtools/export_handle.h \
+	creg_test_libcerror.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_tools_export_handle.c \
+	creg_test_unused.h
+
+creg_test_tools_export_handle_LDADD = \
+	@LIBCLOCALE_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_tools_getopt_SOURCES = \
+	../cregtools/cregtools_getopt.c ../cregtools/cregtools_getopt.h \
+	creg_test_macros.h \
+	creg_test_tools_getopt.c \
+	creg_test_unused.h
+
+creg_test_tools_getopt_LDADD = \
+	@LIBCNOTIFY_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
 creg_test_tools_info_handle_SOURCES = \
 	../cregtools/info_handle.c ../cregtools/info_handle.h \
 	creg_test_libcerror.h \
@@ -383,6 +413,64 @@ creg_test_tools_info_handle_SOURCES = \
 creg_test_tools_info_handle_LDADD = \
 	@LIBUNA_LIBADD@ \
 	@LIBCLOCALE_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_tools_log_handle_SOURCES = \
+	../cregtools/log_handle.c ../cregtools/log_handle.h \
+	creg_test_libcerror.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_tools_log_handle.c \
+	creg_test_unused.h
+
+creg_test_tools_log_handle_LDADD = \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_tools_mount_file_entry_SOURCES = \
+	../cregtools/mount_file_entry.c ../cregtools/mount_file_entry.h \
+	../cregtools/mount_file_system.c ../cregtools/mount_file_system.h \
+	../cregtools/mount_path_string.c ../cregtools/mount_path_string.h \
+	creg_test_libcerror.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_tools_mount_file_entry.c \
+	creg_test_unused.h
+
+creg_test_tools_mount_file_entry_LDADD = \
+	@LIBUNA_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_tools_mount_file_system_SOURCES = \
+	../cregtools/mount_file_system.c ../cregtools/mount_file_system.h \
+	../cregtools/mount_path_string.c ../cregtools/mount_path_string.h \
+	creg_test_libcerror.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_tools_mount_file_system.c \
+	creg_test_unused.h
+
+creg_test_tools_mount_file_system_LDADD = \
+	@LIBUNA_LIBADD@ \
+	../libcreg/libcreg.la \
+	@LIBCERROR_LIBADD@
+
+creg_test_tools_mount_handle_SOURCES = \
+	../cregtools/mount_file_entry.c ../cregtools/mount_file_entry.h \
+	../cregtools/mount_file_system.c ../cregtools/mount_file_system.h \
+	../cregtools/mount_handle.c ../cregtools/mount_handle.h \
+	../cregtools/mount_path_string.c ../cregtools/mount_path_string.h \
+	creg_test_libcerror.h \
+	creg_test_macros.h \
+	creg_test_memory.c creg_test_memory.h \
+	creg_test_tools_mount_handle.c \
+	creg_test_unused.h
+
+creg_test_tools_mount_handle_LDADD = \
+	@LIBCLOCALE_LIBADD@ \
+	@LIBUNA_LIBADD@ \
 	../libcreg/libcreg.la \
 	@LIBCERROR_LIBADD@
 
@@ -549,6 +637,9 @@ CLEANFILES = \
 	$(check_AUTOTESTS) \
 	*.exe \
 	*.tmp \
+	creg_test_tools_getopt.log \
+	export_handle_test.log \
+	log_handle_test.log \
 	notify_stream.log \
 	test_inputs_*.at
 

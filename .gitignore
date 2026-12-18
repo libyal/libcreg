@@ -1,6 +1,6 @@
 # Files to ignore by git
 #
-# Version: 20261031
+# Version: 20261217
 
 # Generic auto-generated build files
 *~
@@ -154,7 +154,13 @@ stamp-h[1-9]
 /tests/creg_test_key_tree
 /tests/creg_test_notify
 /tests/creg_test_support
+/tests/creg_test_tools_export_handle
+/tests/creg_test_tools_getopt
 /tests/creg_test_tools_info_handle
+/tests/creg_test_tools_log_handle
+/tests/creg_test_tools_mount_file_entry
+/tests/creg_test_tools_mount_file_system
+/tests/creg_test_tools_mount_handle
 /tests/creg_test_tools_mount_path_string
 /tests/creg_test_tools_output
 /tests/creg_test_tools_signal

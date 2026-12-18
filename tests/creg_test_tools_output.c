@@ -21,6 +21,8 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <narrow_string.h>
+#include <system_string.h>
 #include <types.h>
 
 #include <stdio.h>
@@ -72,6 +74,248 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the cregtools_output_copyright_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_tools_output_copyright_fprint(
+     void )
+{
+	char buffer[ 512 ];
+
+	FILE *file_stream = NULL;
+	size_t read_count  = 0;
+	int result         = 0;
+
+	/* Test error cases
+	 * The function should return without printing anything
+	 */
+	cregtools_output_copyright_fprint(
+	 NULL );
+
+	/* Test printing the copyright information
+	 */
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_WRITE );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	cregtools_output_copyright_fprint(
+	 file_stream );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_READ );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	CREG_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	return( 1 );
+
+on_error:
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	return( 0 );
+}
+
+/* Tests the cregtools_output_version_fprint and cregtools_output_version_detailed_fprint functions
+ * Returns 1 if successful or 0 if not
+ */
+int creg_test_tools_output_version_fprint(
+     void )
+{
+	char buffer[ 512 ];
+
+	FILE *file_stream = NULL;
+	size_t read_count  = 0;
+	int result         = 0;
+
+	/* Test error cases
+	 * The functions should return without printing anything
+	 */
+	cregtools_output_version_fprint(
+	 NULL,
+	 "cregtest" );
+
+	cregtools_output_version_fprint(
+	 stdout,
+	 NULL );
+
+	cregtools_output_version_detailed_fprint(
+	 NULL,
+	 "cregtest" );
+
+	cregtools_output_version_detailed_fprint(
+	 stdout,
+	 NULL );
+
+	/* Test printing the version information
+	 */
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_WRITE );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	cregtools_output_version_fprint(
+	 file_stream,
+	 "cregtest" );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_READ );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	CREG_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "compare",
+	 narrow_string_compare(
+	                   buffer,
+	                   "cregtest",
+	                   8 ),
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	/* Test printing the detailed version information
+	 */
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_WRITE );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	cregtools_output_version_detailed_fprint(
+	 file_stream,
+	 "cregtest" );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	file_stream = file_stream_open(
+	               _SYSTEM_STRING( "creg_test_tools_output.log" ),
+	               FILE_STREAM_OPEN_READ );
+
+	CREG_TEST_ASSERT_IS_NOT_NULL(
+	 "file_stream",
+	 file_stream );
+
+	read_count = file_stream_read(
+	              file_stream,
+	              buffer,
+	              sizeof( buffer ) );
+
+	CREG_TEST_ASSERT_GREATER_THAN_INT(
+	 "read_count",
+	 (int) read_count,
+	 0 );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "compare",
+	 narrow_string_compare(
+	                   buffer,
+	                   "cregtest",
+	                   8 ),
+	 0 );
+
+	result = file_stream_close(
+	          file_stream );
+
+	CREG_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	file_stream = NULL;
+
+	return( 1 );
+
+on_error:
+	if( file_stream != NULL )
+	{
+		file_stream_close(
+		 file_stream );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -89,20 +333,18 @@ int main(
 
 	CREG_TEST_RUN(
 	 "cregtools_output_initialize",
-	 creg_test_tools_output_initialize )
+	 creg_test_tools_output_initialize );
 
-	/* TODO add tests for cregtools_output_copyright_fprint
-	 */
+	CREG_TEST_RUN(
+	 "cregtools_output_copyright_fprint",
+	 creg_test_tools_output_copyright_fprint );
 
-	/* TODO add tests for cregtools_output_version_fprint
-	 */
-
-	/* TODO add tests for cregtools_output_version_detailed_fprint
-	 */
+	CREG_TEST_RUN(
+	 "cregtools_output_version_fprint",
+	 creg_test_tools_output_version_fprint );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-
